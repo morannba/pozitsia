@@ -17,16 +17,20 @@
 <form data-lead><input type="hidden" name="type" value="insurance"><input type="hidden" name="car" value="פורד פוקוס או יונדאי איוניק יד 2">
 <label>גיל הנהג הצעיר<select name="age"><option>24 ומטה</option><option selected>25 עד 39</option><option>40 ומעלה</option></select></label>
 <label>סוג ביטוח<select name="coverage"><option>מקיף</option><option>צד ג'</option><option>חובה בלבד</option></select></label>
-<label>טלפון<input type="tel" name="phone" placeholder="050-0000000" required></label><button>לקבל הצעות</button></form>
-<small>השארת פרטים מהווה הסכמה לפנייה טלפונית בנושא ביטוח רכב.</small></section>
+<label>שם<input name="name" autocomplete="name" required></label>
+<label>טלפון<input type="tel" name="phone" placeholder="050-0000000" autocomplete="tel" required></label><input name="company_fax" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button>לקבל הצעות</button></form>
+<small>השארת פרטים מהווה הסכמה להעברת הפרטים לסוכן ביטוח ולפנייה טלפונית ממנו בנושא ביטוח רכב.</small></section>
 <section class="card"><h2>עוד על פורד פוקוס</h2><div class="related"><a href="../ford-focus/index.html">פורד פוקוס יד 2</a><a href="../ford-focus/recalls.html">ריקולים פורד פוקוס</a><a href="../compare/ford-focus-vs-toyota-corolla.html">פורד פוקוס מול טויוטה קורולה</a><a href="../compare/ford-focus-vs-skoda-octavia.html">פורד פוקוס מול סקודה אוקטביה</a></div></section>
 <section class="card"><h2>עוד על יונדאי איוניק</h2><div class="related"><a href="../hyundai-ioniq/index.html">יונדאי איוניק יד 2</a><a href="../hyundai-ioniq/recalls.html">ריקולים יונדאי איוניק</a><a href="../compare/hyundai-ioniq-vs-toyota-corolla.html">יונדאי איוניק מול טויוטה קורולה</a><a href="../compare/hyundai-ioniq-vs-mazda-3.html">יונדאי איוניק מול מאזדה 3</a><a href="../compare/hyundai-ioniq-vs-skoda-octavia.html">יונדאי איוניק מול סקודה אוקטביה</a><a href="../compare/hyundai-elantra-vs-hyundai-ioniq.html">יונדאי אלנטרה מול יונדאי איוניק</a><a href="../compare/honda-civic-vs-hyundai-ioniq.html">הונדה סיוויק מול יונדאי איוניק</a><a href="../compare/hyundai-i30-vs-hyundai-ioniq.html">יונדאי i30 מול יונדאי איוניק</a><a href="../compare/hyundai-ioniq-vs-volkswagen-golf.html">יונדאי איוניק מול פולקסווגן גולף</a><a href="../compare/hyundai-i35-vs-hyundai-ioniq.html">יונדאי i35 מול יונדאי איוניק</a><a href="../compare/hyundai-ioniq-vs-kia-ceed.html">יונדאי איוניק מול קיה סיד</a><a href="../compare/hyundai-ioniq-vs-kia-forte.html">יונדאי איוניק מול קיה פורטה</a><a href="../compare/hyundai-ioniq-vs-tesla-model3.html">יונדאי איוניק מול טסלה מודל 3</a><a href="../compare/hyundai-ioniq-vs-mazda-6.html">יונדאי איוניק מול מאזדה 6</a><a href="../compare/hyundai-ioniq-vs-renault-megane.html">יונדאי איוניק מול רנו מגאן</a></div></section></main>
 <footer><div class="wrap">מקור הנתונים: משרד התחבורה, data.gov.il (מאגר הרישוי, היסטוריית רכב, בעלויות, ריקולים, מחירוני יבואנים). עודכן 30.11.2026. האתר לא מציג פרטים מזהים של בעלי רכב. המידע הוא סיכום סטטיסטי ואינו תחליף לבדיקת רכב במכון.<nav class="foot"><a href="../info/about.html">אודות</a><a href="../info/methodology.html">איך מחשבים</a><a href="../guides/buying-checklist.html">מה לבדוק לפני קנייה</a><a href="../guides/ex-lease.html">רכב מליסינג</a><a href="../guides/recalls.html">ריקולים</a><a href="../info/privacy.html">פרטיות</a></nav></div></footer>
 <script>
-const LEAD_ENDPOINT="";
+const LEAD_ENDPOINT="https://check.growthwithmoran.com/api/car-lead";
 document.querySelectorAll('form[data-lead]').forEach(f=>f.addEventListener('submit',async ev=>{ev.preventDefault();
- const data=Object.fromEntries(new FormData(f));data.page=location.pathname;
+ const data=Object.fromEntries(new FormData(f));data.page=location.pathname;const btn=f.querySelector('button');
+ if(!LEAD_ENDPOINT){f.outerHTML='<div class="done">תצוגה מקדימה: הטופס עוד לא מחובר, שום דבר לא נשלח.</div>';return}
+ btn.disabled=true;let ok=false,msg='משהו השתבש. אפשר לנסות שוב.';
+ try{const r=await fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json();ok=!!j.ok;if(j.error)msg=j.error}catch(e){}
+ if(!ok){btn.disabled=false;let er=f.querySelector('.err');if(!er){er=document.createElement('p');er.className='err';f.appendChild(er)}er.textContent=msg;return}
  window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',lead_type:data.type||'',car:data.car||'',page_path:location.pathname});
- if(LEAD_ENDPOINT){try{await fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})}catch(e){}}
- f.outerHTML='<div class="done">'+(LEAD_ENDPOINT?'תודה! נחזור אליך בהקדם.':'תצוגה מקדימה: הטופס עוד לא מחובר, שום דבר לא נשלח.')+'</div>'}));
+ f.outerHTML='<div class="done">תודה! הפרטים התקבלו ונחזור אליך בהקדם.</div>'}));
 </script><script src="../search.js" defer></script></body></html>

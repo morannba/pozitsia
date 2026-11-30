@@ -1,0 +1,79 @@
+# תיק רכב (https://tikrehev.co.il)
+
+> אתר נתונים בעברית על רכבים משומשים בישראל. לכל דגם ושנת ייצור: כמה רכבים עוד על הכביש וכמה ירדו ממנו (מושווה לממוצע של אותה שנת ייצור), קילומטראז' חציוני בטסט האחרון, מספר ידיים, אחוז רכבים שהגיעו מליסינג או השכרה, ריקולים ורכבים שלא תוקנו, צריכת דלק ומערכות בטיחות לפי גימור, ומחיר מחירון כשהרכב היה חדש. כל הנתונים מחושבים מהמאגרים הפתוחים של משרד התחבורה ב-data.gov.il ומתעדכנים מעת לעת (עדכון אחרון 30.11.2026).
+
+English summary: Israeli used-car data site in Hebrew. 52 popular models and 470 model-years, each with survival rate vs the same production year, median odometer at last inspection, number of owners, ex-lease share, recalls and unfixed cars, fuel consumption and safety systems per trim, and original list price. Source: Israel Ministry of Transport open data (data.gov.il). Statistics describe all cars of a model-year, not a specific vehicle.
+
+## מבנה האתר
+
+- [דגם יד 2: איזו שנה הכי כדאי](https://tikrehev.co.il/<model>/index.html): השוואת כל השנתונים של דגם
+- [דגם ושנה](https://tikrehev.co.il/<model>/<year>.html): עמוד מלא לשנתון, כולל שורה תחתונה
+- [ריקולים לדגם](https://tikrehev.co.il/<model>/recalls.html): כל קריאות השירות ומה לבדוק בקנייה
+- [השוואות](https://tikrehev.co.il/compare/index.html): דגם מול דגם מתחרה, שנה מול שנה
+- [דירוגים](https://tikrehev.co.il/rankings/survival.html), [לפי שנת ייצור](https://tikrehev.co.il/years/2025.html), [לפי סוג רכב](https://tikrehev.co.il/segments/compact.html)
+- [איך מחשבים את הנתונים](https://tikrehev.co.il/info/methodology.html)
+
+## מדריכים
+
+- [מה לבדוק לפני קניית רכב יד 2](https://tikrehev.co.il/guides/buying-checklist.html)
+- [ריקול לרכב: איך בודקים לפי מספר רכב](https://tikrehev.co.il/guides/recalls.html)
+- [רכב שהגיע מליסינג: כדאי לקנות?](https://tikrehev.co.il/guides/ex-lease.html)
+
+## דגמים
+
+- [טויוטה קורולה יד 2](https://tikrehev.co.il/toyota-corolla/index.html): 2014 עד 2023, 107,972 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/toyota-corolla/recalls.html)
+- [קיה פיקנטו יד 2](https://tikrehev.co.il/kia-picanto/index.html): 2014 עד 2025, 97,485 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/kia-picanto/recalls.html)
+- [קיה ספורטז' יד 2](https://tikrehev.co.il/kia-sportage/index.html): 2015 עד 2024, 76,775 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/kia-sportage/recalls.html)
+- [יונדאי טוסון יד 2](https://tikrehev.co.il/hyundai-tucson/index.html): 2016 עד 2025, 64,311 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/hyundai-tucson/recalls.html)
+- [סקודה אוקטביה יד 2](https://tikrehev.co.il/skoda-octavia/index.html): 2014 עד 2025, 60,636 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/skoda-octavia/recalls.html)
+- [קיה נירו יד 2](https://tikrehev.co.il/kia-niro/index.html): 2017 עד 2025, 56,344 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/kia-niro/recalls.html)
+- [יונדאי i10 יד 2](https://tikrehev.co.il/hyundai-i10/index.html): 2014 עד 2023, 56,038 רכבים על הכביש
+- [מיצובישי אאוטלנדר יד 2](https://tikrehev.co.il/mitsubishi-outlander/index.html): 2015 עד 2025, 55,538 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/mitsubishi-outlander/recalls.html)
+- [יונדאי איוניק יד 2](https://tikrehev.co.il/hyundai-ioniq/index.html): 2017 עד 2022, 51,117 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/hyundai-ioniq/recalls.html)
+- [טויוטה RAV4 יד 2](https://tikrehev.co.il/toyota-rav4/index.html): 2016 עד 2025, 47,618 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/toyota-rav4/recalls.html)
+- [טויוטה יאריס יד 2](https://tikrehev.co.il/toyota-yaris/index.html): 2014 עד 2025, 41,563 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/toyota-yaris/recalls.html)
+- [יונדאי i20 יד 2](https://tikrehev.co.il/hyundai-i20/index.html): 2014 עד 2024, 41,488 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/hyundai-i20/recalls.html)
+- [יונדאי אלנטרה יד 2](https://tikrehev.co.il/hyundai-elantra/index.html): 2016 עד 2025, 39,504 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/hyundai-elantra/recalls.html)
+- [מאזדה 3 יד 2](https://tikrehev.co.il/mazda-3/index.html): 2014 עד 2024, 39,383 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/mazda-3/recalls.html)
+- [יונדאי i30 יד 2](https://tikrehev.co.il/hyundai-i30/index.html): 2008 עד 2019, 38,081 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/hyundai-i30/recalls.html)
+- [מאזדה CX-5 יד 2](https://tikrehev.co.il/mazda-cx5/index.html): 2014 עד 2025, 38,062 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/mazda-cx5/recalls.html)
+- [סוזוקי SX4 קרוסאובר יד 2](https://tikrehev.co.il/suzuki-sx4/index.html): 2010 עד 2022, 37,455 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/suzuki-sx4/recalls.html)
+- [יונדאי קונה יד 2](https://tikrehev.co.il/hyundai-kona/index.html): 2018 עד 2025, 36,590 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/hyundai-kona/recalls.html)
+- [מאזדה 2 יד 2](https://tikrehev.co.il/mazda-2/index.html): 2014 עד 2024, 34,939 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/mazda-2/recalls.html)
+- [סיאט איביזה יד 2](https://tikrehev.co.il/seat-ibiza/index.html): 2014 עד 2025, 33,939 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/seat-ibiza/recalls.html)
+- [BYD אטו 3 יד 2](https://tikrehev.co.il/byd-atto3/index.html): 2022 עד 2025, 33,091 רכבים על הכביש
+- [טויוטה C-HR יד 2](https://tikrehev.co.il/toyota-chr/index.html): 2017 עד 2025, 32,280 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/toyota-chr/recalls.html)
+- [יונדאי i25 יד 2](https://tikrehev.co.il/hyundai-i25/index.html): 2011 עד 2018, 30,663 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/hyundai-i25/recalls.html)
+- [טויוטה יאריס קרוס יד 2](https://tikrehev.co.il/toyota-yaris-cross/index.html): 2021 עד 2025, 29,158 רכבים על הכביש
+- [יונדאי i35 יד 2](https://tikrehev.co.il/hyundai-i35/index.html): 2011 עד 2016, 28,382 רכבים על הכביש
+- [ניסאן קשקאי יד 2](https://tikrehev.co.il/nissan-qashqai/index.html): 2014 עד 2025, 27,731 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/nissan-qashqai/recalls.html)
+- [שברולט ספארק יד 2](https://tikrehev.co.il/chevrolet-spark/index.html): 2011 עד 2022, 27,100 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/chevrolet-spark/recalls.html)
+- [ניסאן מיקרה יד 2](https://tikrehev.co.il/nissan-micra/index.html): 2012 עד 2021, 26,631 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/nissan-micra/recalls.html)
+- [קיה סטוניק יד 2](https://tikrehev.co.il/kia-stonic/index.html): 2018 עד 2025, 26,418 רכבים על הכביש
+- [סקודה קודיאק יד 2](https://tikrehev.co.il/skoda-kodiaq/index.html): 2017 עד 2025, 26,217 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/skoda-kodiaq/recalls.html)
+- [סובארו XV יד 2](https://tikrehev.co.il/subaru-xv/index.html): 2014 עד 2023, 25,630 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/subaru-xv/recalls.html)
+- [סיאט ארונה יד 2](https://tikrehev.co.il/seat-arona/index.html): 2018 עד 2025, 25,476 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/seat-arona/recalls.html)
+- [הונדה סיוויק יד 2](https://tikrehev.co.il/honda-civic/index.html): 2008 עד 2021, 24,731 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/honda-civic/recalls.html)
+- [מיצובישי ספייס סטאר יד 2](https://tikrehev.co.il/mitsubishi-space-star/index.html): 2014 עד 2024, 21,207 רכבים על הכביש
+- [סוזוקי ויטרה יד 2](https://tikrehev.co.il/suzuki-vitara/index.html): 2016 עד 2025, 20,938 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/suzuki-vitara/recalls.html)
+- [פיג'ו 3008 יד 2](https://tikrehev.co.il/peugeot-3008/index.html): 2017 עד 2025, 20,605 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/peugeot-3008/recalls.html)
+- [קיה פורטה יד 2](https://tikrehev.co.il/kia-forte/index.html): 2009 עד 2018, 20,463 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/kia-forte/recalls.html)
+- [טויוטה קורולה קרוס יד 2](https://tikrehev.co.il/toyota-corolla-cross/index.html): 2022 עד 2025, 20,212 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/toyota-corolla-cross/recalls.html)
+- [קיה סלטוס יד 2](https://tikrehev.co.il/kia-seltos/index.html): 2020 עד 2025, 19,438 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/kia-seltos/recalls.html)
+- [יונדאי ונו יד 2](https://tikrehev.co.il/hyundai-venue/index.html): 2020 עד 2025, 18,765 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/hyundai-venue/recalls.html)
+- [טסלה מודל 3 יד 2](https://tikrehev.co.il/tesla-model3/index.html): 2021 עד 2025, 18,643 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/tesla-model3/recalls.html)
+- [רנו מגאן יד 2](https://tikrehev.co.il/renault-megane/index.html): 2014 עד 2024, 18,587 רכבים על הכביש
+- [קיה ריו יד 2](https://tikrehev.co.il/kia-rio/index.html): 2011 עד 2023, 18,575 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/kia-rio/recalls.html)
+- [סובארו פורסטר יד 2](https://tikrehev.co.il/subaru-forester/index.html): 2016 עד 2025, 17,944 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/subaru-forester/recalls.html)
+- [סקודה פאביה יד 2](https://tikrehev.co.il/skoda-fabia/index.html): 2014 עד 2025, 17,331 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/skoda-fabia/recalls.html)
+- [פורד פוקוס יד 2](https://tikrehev.co.il/ford-focus/index.html): 2012 עד 2025, 16,002 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/ford-focus/recalls.html)
+- [פולקסווגן גולף יד 2](https://tikrehev.co.il/volkswagen-golf/index.html): 2014 עד 2025, 14,835 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/volkswagen-golf/recalls.html)
+- [טויוטה לנד קרוזר יד 2](https://tikrehev.co.il/toyota-land-cruiser/index.html): 2015 עד 2025, 14,754 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/toyota-land-cruiser/recalls.html)
+- [סוזוקי סוויפט יד 2](https://tikrehev.co.il/suzuki-swift/index.html): 2014 עד 2025, 14,555 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/suzuki-swift/recalls.html)
+- [קיה סיד יד 2](https://tikrehev.co.il/kia-ceed/index.html): 2014 עד 2024, 14,388 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/kia-ceed/recalls.html)
+- [ניסאן ג'וק יד 2](https://tikrehev.co.il/nissan-juke/index.html): 2014 עד 2025, 12,695 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/nissan-juke/recalls.html)
+- [מאזדה 6 יד 2](https://tikrehev.co.il/mazda-6/index.html): 2014 עד 2023, 7,651 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/mazda-6/recalls.html)
+
+## שימוש בנתונים
+
+מותר לצטט את הנתונים עם קישור לעמוד המקור. הנתונים הם סטטיסטיקה על כל הרכבים מדגם ושנה, ולא מחליפים בדיקה של רכב ספציפי במכון.
