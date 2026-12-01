@@ -1,0 +1,30 @@
+{
+ "kia-picanto": {
+  "file": "kia-picanto.webp",
+  "credit": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2019_Kia_Picanto_GT-Line_1.25_Front.jpg",
+  "title": "File:2019 Kia Picanto GT-Line 1.25 Front.jpg"
+ },
+ "kia-sportage": {
+  "file": "kia-sportage.webp",
+  "credit": "SsmIntrigue",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2019_Kia_Sportage_EX,_Front_Left,_09-13-2020.jpg",
+  "title": "File:2019 Kia Sportage EX, Front Left, 09-13-2020.jpg"
+ },
+ "mazda-3": {
+  "file": "mazda-3.webp",
+  "credit": "Chanokchon",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2019_Mazda_3_2.0C_Sedan.jpg",
+  "title": "File:2019 Mazda 3 2.0C Sedan.jpg"
+ },
+ "mitsubishi-outlander": {
+  "file": "mitsubishi-outlander.webp",
+  "credit": "LuvsMG481",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2020_Mitsubishi_Outlander_ES_AWD_front_01.jpg",
+  "title": "File:2020 Mitsubishi Outlander ES AWD front 01.jpg"
+ }
+}
