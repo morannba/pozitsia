@@ -1,8 +1,8 @@
 # תיק רכב (https://tikrehev.co.il)
 
-> אתר נתונים בעברית על רכבים משומשים בישראל. לכל דגם ושנת ייצור: כמה רכבים עוד על הכביש וכמה ירדו ממנו (מושווה לממוצע של אותה שנת ייצור), קילומטראז' חציוני בטסט האחרון, מספר ידיים, אחוז רכבים שהגיעו מליסינג או השכרה, ריקולים ורכבים שלא תוקנו, צריכת דלק ומערכות בטיחות לפי גימור, ומחיר מחירון כשהרכב היה חדש. כל הנתונים מחושבים מהמאגרים הפתוחים של משרד התחבורה ב-data.gov.il ומתעדכנים מעת לעת (עדכון אחרון 01.12.2026).
+> אתר נתונים בעברית על רכבים משומשים בישראל. לכל דגם ושנת ייצור: כמה רכבים עוד על הכביש וכמה ירדו ממנו (מושווה לממוצע של אותה שנת ייצור), קילומטראז' חציוני בטסט האחרון, מספר ידיים, אחוז רכבים שהגיעו מליסינג או השכרה, ריקולים ורכבים שלא תוקנו, צריכת דלק ומערכות בטיחות לפי גימור, ומחיר מחירון כשהרכב היה חדש. כל הנתונים מחושבים מהמאגרים הפתוחים של משרד התחבורה ב-data.gov.il ומתעדכנים מעת לעת (עדכון אחרון 02.12.2026).
 
-English summary: Israeli used-car data site in Hebrew. 52 popular models and 470 model-years, each with survival rate vs the same production year, median odometer at last inspection, number of owners, ex-lease share, recalls and unfixed cars, fuel consumption and safety systems per trim, and original list price. Source: Israel Ministry of Transport open data (data.gov.il). Statistics describe all cars of a model-year, not a specific vehicle.
+English summary: Israeli used-car data site in Hebrew. 83 popular models and 756 model-years, each with survival rate vs the same production year, median odometer at last inspection, number of owners, ex-lease share, recalls and unfixed cars, fuel consumption and safety systems per trim, and original list price. Source: Israel Ministry of Transport open data (data.gov.il). Statistics describe all cars of a model-year, not a specific vehicle.
 
 ## מבנה האתר
 
@@ -73,6 +73,37 @@ English summary: Israeli used-car data site in Hebrew. 52 popular models and 470
 - [קיה סיד יד 2](https://tikrehev.co.il/kia-ceed/index.html): 2014 עד 2024, 14,388 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/kia-ceed/recalls.html)
 - [ניסאן ג'וק יד 2](https://tikrehev.co.il/nissan-juke/index.html): 2014 עד 2025, 12,695 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/nissan-juke/recalls.html)
 - [מאזדה 6 יד 2](https://tikrehev.co.il/mazda-6/index.html): 2014 עד 2023, 7,651 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/mazda-6/recalls.html)
+- [מרצדס C-Class יד 2](https://tikrehev.co.il/mercedes-c-class/index.html): 2014 עד 2023, 6,775 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/mercedes-c-class/recalls.html)
+- [אאודי Q3 יד 2](https://tikrehev.co.il/audi-q3/index.html): 2015 עד 2025, 6,483 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/audi-q3/recalls.html)
+- [לקסוס NX יד 2](https://tikrehev.co.il/lexus-nx/index.html): 2015 עד 2025, 6,445 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/lexus-nx/recalls.html)
+- [אאודי A3 יד 2](https://tikrehev.co.il/audi-a3/index.html): 2014 עד 2025, 5,797 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/audi-a3/recalls.html)
+- [מרצדס E-Class יד 2](https://tikrehev.co.il/mercedes-e-class/index.html): 2014 עד 2023, 5,507 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/mercedes-e-class/recalls.html)
+- [וולוו XC40 יד 2](https://tikrehev.co.il/volvo-xc40/index.html): 2018 עד 2025, 5,211 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/volvo-xc40/recalls.html)
+- [ב.מ.וו סדרה 3 יד 2](https://tikrehev.co.il/bmw-3-series/index.html): 2014 עד 2024, 5,079 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/bmw-3-series/recalls.html)
+- [מרצדס GLE יד 2](https://tikrehev.co.il/mercedes-gle/index.html): 2016 עד 2025, 4,968 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/mercedes-gle/recalls.html)
+- [מרצדס GLC יד 2](https://tikrehev.co.il/mercedes-glc/index.html): 2016 עד 2025, 4,897 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/mercedes-glc/recalls.html)
+- [וולוו XC60 יד 2](https://tikrehev.co.il/volvo-xc60/index.html): 2016 עד 2025, 4,667 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/volvo-xc60/recalls.html)
+- [מרצדס CLA יד 2](https://tikrehev.co.il/mercedes-cla/index.html): 2015 עד 2024, 4,375 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/mercedes-cla/recalls.html)
+- [מיני קופר יד 2](https://tikrehev.co.il/mini-cooper/index.html): 2014 עד 2025, 3,925 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/mini-cooper/recalls.html)
+- [אאודי A1 יד 2](https://tikrehev.co.il/audi-a1/index.html): 2014 עד 2023, 3,768 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/audi-a1/recalls.html)
+- [ב.מ.וו X1 יד 2](https://tikrehev.co.il/bmw-x1/index.html): 2016 עד 2025, 3,597 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/bmw-x1/recalls.html)
+- [ב.מ.וו סדרה 1 יד 2](https://tikrehev.co.il/bmw-1-series/index.html): 2014 עד 2025, 3,288 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/bmw-1-series/recalls.html)
+- [וולוו S60 יד 2](https://tikrehev.co.il/volvo-s60/index.html): 2008 עד 2021, 3,281 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/volvo-s60/recalls.html)
+- [אאודי Q2 יד 2](https://tikrehev.co.il/audi-q2/index.html): 2017 עד 2025, 3,264 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/audi-q2/recalls.html)
+- [ב.מ.וו סדרה 5 יד 2](https://tikrehev.co.il/bmw-5-series/index.html): 2015 עד 2025, 3,151 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/bmw-5-series/recalls.html)
+- [מרצדס GLA יד 2](https://tikrehev.co.il/mercedes-gla/index.html): 2015 עד 2024, 3,100 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/mercedes-gla/recalls.html)
+- [מרצדס A-Class יד 2](https://tikrehev.co.il/mercedes-a-class/index.html): 2014 עד 2023, 3,080 רכבים על הכביש
+- [אאודי A4 יד 2](https://tikrehev.co.il/audi-a4/index.html): 2014 עד 2023, 2,853 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/audi-a4/recalls.html)
+- [לקסוס UX יד 2](https://tikrehev.co.il/lexus-ux/index.html): 2019 עד 2025, 2,657 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/lexus-ux/recalls.html)
+- [ב.מ.וו X5 יד 2](https://tikrehev.co.il/bmw-x5/index.html): 2015 עד 2025, 2,305 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/bmw-x5/recalls.html)
+- [אאודי Q5 יד 2](https://tikrehev.co.il/audi-q5/index.html): 2010 עד 2017, 2,304 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/audi-q5/recalls.html)
+- [לקסוס RX יד 2](https://tikrehev.co.il/lexus-rx/index.html): 2016 עד 2025, 2,258 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/lexus-rx/recalls.html)
+- [ב.מ.וו X6 יד 2](https://tikrehev.co.il/bmw-x6/index.html): 2017 עד 2025, 2,204 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/bmw-x6/recalls.html)
+- [לקסוס CT יד 2](https://tikrehev.co.il/lexus-ct/index.html): 2011 עד 2020, 2,081 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/lexus-ct/recalls.html)
+- [ב.מ.וו X3 יד 2](https://tikrehev.co.il/bmw-x3/index.html): 2015 עד 2025, 1,659 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/bmw-x3/recalls.html)
+- [לקסוס IS יד 2](https://tikrehev.co.il/lexus-is/index.html): 2014 עד 2019, 1,408 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/lexus-is/recalls.html)
+- [וולוו V40 יד 2](https://tikrehev.co.il/volvo-v40/index.html): 2015 עד 2019, 1,222 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/volvo-v40/recalls.html)
+- [אאודי Q7 יד 2](https://tikrehev.co.il/audi-q7/index.html): 2016 עד 2020, 1,117 רכבים על הכביש; [ריקולים](https://tikrehev.co.il/audi-q7/recalls.html)
 
 ## שימוש בנתונים
 
