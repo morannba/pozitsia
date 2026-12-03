@@ -52,6 +52,19 @@ h3{font-size:17px;margin:14px 0 6px}
 .lead button{font:700 17px var(--f-body);border:0;border-radius:6px;background:var(--plate-ink);color:var(--plate);padding:10px;cursor:pointer;align-self:end}
 .lead .done{background:#fff;border-radius:6px;padding:12px}
 .lead small{opacity:.8;font-size:13px}
+.upd{color:var(--muted);font-size:14px;margin:-4px 0 10px}
+.chat{display:grid;gap:12px}.chat h2{margin:0}.chat .qs{display:flex;flex-wrap:wrap;gap:8px}
+.chat .qs button{font:600 14px var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;text-align:right}
+.chat .log{display:grid;gap:8px;max-height:420px;overflow-y:auto}.chat .log:empty{display:none}
+.chat .m{padding:10px 12px;border-radius:10px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat .m.u{background:var(--plate-ink);color:#fff;justify-self:start;max-width:85%}.chat .m.a{background:var(--bg);border:1px solid var(--line)}
+.chat .m.w{color:var(--muted)}.chat form.ask{display:flex;gap:8px}
+.chat form.ask input{flex:1;min-width:0;font:16px var(--f-body);padding:10px;border-radius:6px;border:1px solid var(--line)}
+.chat form.ask button,.chat .offer button{font:700 16px var(--f-body);border:0;border-radius:6px;background:var(--plate-ink);color:var(--plate);padding:10px 14px;cursor:pointer}
+.chat .offer{background:var(--accent-soft);border:2px solid var(--plate);border-radius:10px;padding:12px;display:grid;gap:8px}
+.chat .offer form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.chat .offer input{font:16px var(--f-body);padding:9px;border-radius:6px;border:1px solid var(--line);width:100%}
+.chat small{color:var(--muted);font-size:13px}
 .recall{border-inline-start:4px solid var(--warn);padding:4px 14px;margin-bottom:12px}
 .recall h3{margin:0;font-size:16px}.recall p{margin:2px 0 0;color:var(--muted);font-size:15px}
 .bars{display:grid;gap:10px}
