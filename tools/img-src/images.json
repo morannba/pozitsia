@@ -69,13 +69,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:2018_SEAT_Ibiza_SE_Technology_MPi_1.0_Front.jpg",
   "title": "File:2018 SEAT Ibiza SE Technology MPi 1.0 Front.jpg"
  },
- "ford-focus": {
-  "file": "ford-focus.webp",
-  "credit": "Calreyn88",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:2022_Ford_Focus_BTCC_(26052).jpg",
-  "title": "File:2022 Ford Focus BTCC (26052).jpg"
- },
  "honda-civic": {
   "file": "honda-civic.webp",
   "credit": "Vauxford",
@@ -138,13 +131,6 @@
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:2019_Hyundai_Accent_Preferred_in_Urban_Grey,_Front_Left,_05-22-2022.jpg",
   "title": "File:2019 Hyundai Accent Preferred in Urban Grey, Front Left, 05-22-2022.jpg"
- },
- "hyundai-i35": {
-  "file": "hyundai-i35.webp",
-  "credit": "Kevauto",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:2019_Hyundai_Elantra_Limited_(AD_facelift)_front_NYIAS_2019.jpg",
-  "title": "File:2019 Hyundai Elantra Limited (AD facelift) front NYIAS 2019.jpg"
  },
  "hyundai-venue": {
   "file": "hyundai-venue.webp",
@@ -244,13 +230,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:2014_Subaru_Forester_XC_Boxer_Diesel_Symmetrical_2.5_Front.jpg",
   "title": "File:2014 Subaru Forester XC Boxer Diesel Symmetrical 2.5 Front.jpg"
  },
- "nissan-micra": {
-  "file": "nissan-micra.webp",
-  "credit": "DieselFordMondeo",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:2000_Nissan_Micra_S_1.0_(Front).jpg",
-  "title": "File:2000 Nissan Micra S 1.0 (Front).jpg"
- },
  "nissan-juke": {
   "file": "nissan-juke.webp",
   "credit": "LuvsMG481",
@@ -271,13 +250,6 @@
   "license": "CC BY 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_BYD_Atto_3_SJR1145S_2024-09-03.jpg",
   "title": "File:(SGP-Singapore) Private BYD Atto 3 SJR1145S 2024-09-03.jpg"
- },
- "tesla-model3": {
-  "file": "tesla-model3.webp",
-  "credit": "Calreyn88",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:2023_Tesla_Model_3_Performance_AWD.jpg",
-  "title": "File:2023 Tesla Model 3 Performance AWD.jpg"
  },
  "peugeot-3008": {
   "file": "peugeot-3008.webp",
@@ -306,5 +278,292 @@
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:2015_Chevrolet_Spark_LS_front_right.jpg",
   "title": "File:2015 Chevrolet Spark LS front right.jpg"
+ },
+ "toyota-corolla": {
+  "file": "toyota-corolla.webp",
+  "credit": "Matti Blume",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1340).jpg",
+  "title": "File:Toyota Corolla, GIMS 2019, Le Grand-Saconnex (GIMS1340).jpg"
+ },
+ "mazda-2": {
+  "file": "mazda-2.webp",
+  "credit": "M 93",
+  "license": "CC BY-SA 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Mazda2_(DY)_%E2%80%93_Frontansicht,_25._August_2013,_D%C3%BCsseldorf.jpg",
+  "title": "File:Mazda2 (DY) – Frontansicht, 25. August 2013, Düsseldorf.jpg"
+ },
+ "toyota-yaris": {
+  "file": "toyota-yaris.webp",
+  "credit": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2020_Toyota_Yaris_Design_HEV_CVT_1.5_Front.jpg",
+  "title": "File:2020 Toyota Yaris Design HEV CVT 1.5 Front.jpg"
+ },
+ "toyota-rav4": {
+  "file": "toyota-rav4.webp",
+  "credit": "Throwawayacc222",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:2018_Toyota_RAV4_2.0_CVT_4WD_Adventure_front.jpg",
+  "title": "File:2018 Toyota RAV4 2.0 CVT 4WD Adventure front.jpg"
+ },
+ "toyota-chr": {
+  "file": "toyota-chr.webp",
+  "credit": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Toyota_C-HR_hybrid_(FL)_1X7A6305.jpg",
+  "title": "File:Toyota C-HR hybrid (FL) 1X7A6305.jpg"
+ },
+ "toyota-yaris-cross": {
+  "file": "toyota-yaris-cross.webp",
+  "credit": "Mocarey15",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:2023_Toyota_Yaris_Cross_1.5_HEV_S_GR_Parts_(AC200)_(Front).jpg",
+  "title": "File:2023 Toyota Yaris Cross 1.5 HEV S GR Parts (AC200) (Front).jpg"
+ },
+ "toyota-corolla-cross": {
+  "file": "toyota-corolla-cross.webp",
+  "credit": "User3204",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2022_FAW-Toyota_Corolla_Cross_(front).jpg",
+  "title": "File:2022 FAW-Toyota Corolla Cross (front).jpg"
+ },
+ "toyota-land-cruiser": {
+  "file": "toyota-land-cruiser.webp",
+  "credit": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:TOYOTA_LAND_CRUISER_PRADO_(J150)_China.jpg",
+  "title": "File:TOYOTA LAND CRUISER PRADO (J150) China.jpg"
+ },
+ "nissan-micra": {
+  "file": "nissan-micra.webp",
+  "credit": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nissan_Micra_2017.jpg",
+  "title": "File:Nissan Micra 2017.jpg"
+ },
+ "tesla-model3": {
+  "file": "tesla-model3.webp",
+  "credit": "Calreyn88",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2023_Tesla_Model_3_Performance_AWD.jpg",
+  "title": "File:2023 Tesla Model 3 Performance AWD.jpg"
+ },
+ "volvo-xc60": {
+  "file": "volvo-xc60.webp",
+  "credit": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volvo_XC60_(SPA)_FL_1X7A0185.jpg",
+  "title": "File:Volvo XC60 (SPA) FL 1X7A0185.jpg"
+ },
+ "volvo-xc40": {
+  "file": "volvo-xc40.webp",
+  "credit": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2018_Volvo_XC40_First_Edition_T5_AWD_Automatic_2.0_Front.jpg",
+  "title": "File:2018 Volvo XC40 First Edition T5 AWD Automatic 2.0 Front.jpg"
+ },
+ "volvo-s60": {
+  "file": "volvo-s60.webp",
+  "credit": "MoCars",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:2021_Volvo_S60_2.0_T8_R_Design_Plus_AWD_(Front).jpg",
+  "title": "File:2021 Volvo S60 2.0 T8 R Design Plus AWD (Front).jpg"
+ },
+ "volvo-v40": {
+  "file": "volvo-v40.webp",
+  "credit": "Herranderssvensson",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2012_Volvo_V40_fl.jpg",
+  "title": "File:2012 Volvo V40 fl.jpg"
+ },
+ "bmw-1-series": {
+  "file": "bmw-1-series.webp",
+  "credit": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:BMW_1_SERIES_(E87)_China.jpg",
+  "title": "File:BMW 1 SERIES (E87) China.jpg"
+ },
+ "bmw-3-series": {
+  "file": "bmw-3-series.webp",
+  "credit": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:BMW_3_SERIES_(E46)_China.jpg",
+  "title": "File:BMW 3 SERIES (E46) China.jpg"
+ },
+ "bmw-5-series": {
+  "file": "bmw-5-series.webp",
+  "credit": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:BMW_5_SERIES_LWB_SEDAN_(BMW_G38)_China.jpg",
+  "title": "File:BMW 5 SERIES LWB SEDAN (BMW G38) China.jpg"
+ },
+ "bmw-x1": {
+  "file": "bmw-x1.webp",
+  "credit": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2018_BMW_X1_sDrive18i_xLine_1.5_Front.jpg",
+  "title": "File:2018 BMW X1 sDrive18i xLine 1.5 Front.jpg"
+ },
+ "bmw-x3": {
+  "file": "bmw-x3.webp",
+  "credit": "Calreyn88",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2019_BMW_X3_M40i_Auto.jpg",
+  "title": "File:2019 BMW X3 M40i Auto.jpg"
+ },
+ "bmw-x5": {
+  "file": "bmw-x5.webp",
+  "credit": "JamesYoung8167",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:BMW_X5_E70_facelift_Sanming_01_2022-08-22.jpg",
+  "title": "File:BMW X5 E70 facelift Sanming 01 2022-08-22.jpg"
+ },
+ "bmw-x6": {
+  "file": "bmw-x6.webp",
+  "credit": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2018_BMW_X6_xDrive30d_M_Sport_Automatic_3.0_Front.jpg",
+  "title": "File:2018 BMW X6 xDrive30d M Sport Automatic 3.0 Front.jpg"
+ },
+ "mini-cooper": {
+  "file": "mini-cooper.webp",
+  "credit": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Dernekamp,_Mini_Hatch_Cooper_--_2018_--_1519-23.jpg",
+  "title": "File:Dülmen, Dernekamp, Mini Hatch Cooper -- 2018 -- 1519-23.jpg"
+ },
+ "mercedes-a-class": {
+  "file": "mercedes-a-class.webp",
+  "credit": "JamesYoung8167",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_A-Class_W176_Sanming_01_2022-07-28.jpg",
+  "title": "File:Mercedes-Benz A-Class W176 Sanming 01 2022-07-28.jpg"
+ },
+ "mercedes-c-class": {
+  "file": "mercedes-c-class.webp",
+  "credit": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_C-Class_All-Terrain_IAA_2021_1X7A0279.jpg",
+  "title": "File:Mercedes-Benz C-Class All-Terrain IAA 2021 1X7A0279.jpg"
+ },
+ "mercedes-e-class": {
+  "file": "mercedes-e-class.webp",
+  "credit": "Oleg Yunakov",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:200X_Mercedes-Benz_E-Class_Hearse.jpg",
+  "title": "File:200X Mercedes-Benz E-Class Hearse.jpg"
+ },
+ "mercedes-cla": {
+  "file": "mercedes-cla.webp",
+  "credit": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2021_Mercedes-Benz_CLA_220d_Estate_2.0_Front.jpg",
+  "title": "File:2021 Mercedes-Benz CLA 220d Estate 2.0 Front.jpg"
+ },
+ "mercedes-gla": {
+  "file": "mercedes-gla.webp",
+  "credit": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_GLA_220_AMG_Line_Exclusive_Diesel_4MATIC_2.1_Front.jpg",
+  "title": "File:2018 Mercedes-Benz GLA 220 AMG Line Exclusive Diesel 4MATIC 2.1 Front.jpg"
+ },
+ "mercedes-glc": {
+  "file": "mercedes-glc.webp",
+  "credit": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_GLC_250_Urban_Edition_4MATIC_2.0_Front.jpg",
+  "title": "File:2018 Mercedes-Benz GLC 250 Urban Edition 4MATIC 2.0 Front.jpg"
+ },
+ "mercedes-gle": {
+  "file": "mercedes-gle.webp",
+  "credit": "Matti Blume",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLE_450,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1254).jpg",
+  "title": "File:Mercedes-Benz GLE 450, GIMS 2019, Le Grand-Saconnex (GIMS1254).jpg"
+ },
+ "audi-a1": {
+  "file": "audi-a1.webp",
+  "credit": "M 93",
+  "license": "CC BY-SA 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A1_1.2_TFSI_Ambition_S-line_%E2%80%93_Frontansicht,_14._April_2011,_Velbert.jpg",
+  "title": "File:Audi A1 1.2 TFSI Ambition S-line – Frontansicht, 14. April 2011, Velbert.jpg"
+ },
+ "audi-a3": {
+  "file": "audi-a3.webp",
+  "credit": "Rudolf Stricker",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A3_front_20070324.jpg",
+  "title": "File:Audi A3 front 20070324.jpg"
+ },
+ "audi-a4": {
+  "file": "audi-a4.webp",
+  "credit": "Lothar Spurzem",
+  "license": "CC BY-SA 2.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A4_B6_TDI_Cabrio_(2019-03-27_Sp_r).JPG",
+  "title": "File:Audi A4 B6 TDI Cabrio (2019-03-27 Sp r).JPG"
+ },
+ "audi-q2": {
+  "file": "audi-q2.webp",
+  "credit": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2018_Audi_Q2_S_Line_TFSi_S-A_1.4_Front.jpg",
+  "title": "File:2018 Audi Q2 S Line TFSi S-A 1.4 Front.jpg"
+ },
+ "audi-q3": {
+  "file": "audi-q3.webp",
+  "credit": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2015_Audi_Q3_S_Line_TDi_Quattro_S-A_2.0_Front.jpg",
+  "title": "File:2015 Audi Q3 S Line TDi Quattro S-A 2.0 Front.jpg"
+ },
+ "audi-q5": {
+  "file": "audi-q5.webp",
+  "credit": "Clément Bucco-Lechat",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Salon_de_l%27auto_de_Gen%C3%A8ve_2014_-_20140305_-_Audi_Q5_2.5_T_hybrid.jpg",
+  "title": "File:Salon de l'auto de Genève 2014 - 20140305 - Audi Q5 2.5 T hybrid.jpg"
+ },
+ "audi-q7": {
+  "file": "audi-q7.webp",
+  "credit": "Matti Blume",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q7_V12_TDI,_EBACE_2018,_Le_Grand-Saconnex_(BL7C0651).jpg",
+  "title": "File:Audi Q7 V12 TDI, EBACE 2018, Le Grand-Saconnex (BL7C0651).jpg"
+ },
+ "lexus-nx": {
+  "file": "lexus-nx.webp",
+  "credit": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lexus_NX_450h%2B_(AAZH26)_Auto_Zuerich_2021_IMG_0444.jpg",
+  "title": "File:Lexus NX 450h+ (AAZH26) Auto Zuerich 2021 IMG 0444.jpg"
+ },
+ "lexus-rx": {
+  "file": "lexus-rx.webp",
+  "credit": "Pawelweg",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2021_Lexus_RX_300_Krakow.jpg",
+  "title": "File:2021 Lexus RX 300 Krakow.jpg"
+ },
+ "lexus-ux": {
+  "file": "lexus-ux.webp",
+  "credit": "RichardSummersault",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lexus_UX_(Front),_Jakarta,_Indonesia.jpg",
+  "title": "File:Lexus UX (Front), Jakarta, Indonesia.jpg"
+ },
+ "lexus-ct": {
+  "file": "lexus-ct.webp",
+  "credit": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2018_Lexus_CT_200h_Premier_CVT_1.8_Front.jpg",
+  "title": "File:2018 Lexus CT 200h Premier CVT 1.8 Front.jpg"
+ },
+ "lexus-is": {
+  "file": "lexus-is.webp",
+  "credit": "Kevauto",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2021_Lexus_IS_300_AWD,_front_3.26.21.jpg",
+  "title": "File:2021 Lexus IS 300 AWD, front 3.26.21.jpg"
  }
 }
