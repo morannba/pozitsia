@@ -286,13 +286,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1340).jpg",
   "title": "File:Toyota Corolla, GIMS 2019, Le Grand-Saconnex (GIMS1340).jpg"
  },
- "mazda-2": {
-  "file": "mazda-2.webp",
-  "credit": "M 93",
-  "license": "CC BY-SA 3.0 de",
-  "source": "https://commons.wikimedia.org/wiki/File:Mazda2_(DY)_%E2%80%93_Frontansicht,_25._August_2013,_D%C3%BCsseldorf.jpg",
-  "title": "File:Mazda2 (DY) – Frontansicht, 25. August 2013, Düsseldorf.jpg"
- },
  "toyota-yaris": {
   "file": "toyota-yaris.webp",
   "credit": "Vauxford",
@@ -335,20 +328,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:TOYOTA_LAND_CRUISER_PRADO_(J150)_China.jpg",
   "title": "File:TOYOTA LAND CRUISER PRADO (J150) China.jpg"
  },
- "nissan-micra": {
-  "file": "nissan-micra.webp",
-  "credit": "Alexander Migl",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Nissan_Micra_2017.jpg",
-  "title": "File:Nissan Micra 2017.jpg"
- },
- "tesla-model3": {
-  "file": "tesla-model3.webp",
-  "credit": "Calreyn88",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:2023_Tesla_Model_3_Performance_AWD.jpg",
-  "title": "File:2023 Tesla Model 3 Performance AWD.jpg"
- },
  "volvo-xc60": {
   "file": "volvo-xc60.webp",
   "credit": "Alexander Migl",
@@ -377,20 +356,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:2012_Volvo_V40_fl.jpg",
   "title": "File:2012 Volvo V40 fl.jpg"
  },
- "bmw-1-series": {
-  "file": "bmw-1-series.webp",
-  "credit": "Dinkun Chen",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:BMW_1_SERIES_(E87)_China.jpg",
-  "title": "File:BMW 1 SERIES (E87) China.jpg"
- },
- "bmw-3-series": {
-  "file": "bmw-3-series.webp",
-  "credit": "Dinkun Chen",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:BMW_3_SERIES_(E46)_China.jpg",
-  "title": "File:BMW 3 SERIES (E46) China.jpg"
- },
  "bmw-5-series": {
   "file": "bmw-5-series.webp",
   "credit": "Dinkun Chen",
@@ -412,13 +377,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:2019_BMW_X3_M40i_Auto.jpg",
   "title": "File:2019 BMW X3 M40i Auto.jpg"
  },
- "bmw-x5": {
-  "file": "bmw-x5.webp",
-  "credit": "JamesYoung8167",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:BMW_X5_E70_facelift_Sanming_01_2022-08-22.jpg",
-  "title": "File:BMW X5 E70 facelift Sanming 01 2022-08-22.jpg"
- },
  "bmw-x6": {
   "file": "bmw-x6.webp",
   "credit": "Vauxford",
@@ -426,33 +384,12 @@
   "source": "https://commons.wikimedia.org/wiki/File:2018_BMW_X6_xDrive30d_M_Sport_Automatic_3.0_Front.jpg",
   "title": "File:2018 BMW X6 xDrive30d M Sport Automatic 3.0 Front.jpg"
  },
- "mini-cooper": {
-  "file": "mini-cooper.webp",
-  "credit": "Dietmar Rabich",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Dernekamp,_Mini_Hatch_Cooper_--_2018_--_1519-23.jpg",
-  "title": "File:Dülmen, Dernekamp, Mini Hatch Cooper -- 2018 -- 1519-23.jpg"
- },
  "mercedes-a-class": {
   "file": "mercedes-a-class.webp",
   "credit": "JamesYoung8167",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_A-Class_W176_Sanming_01_2022-07-28.jpg",
   "title": "File:Mercedes-Benz A-Class W176 Sanming 01 2022-07-28.jpg"
- },
- "mercedes-c-class": {
-  "file": "mercedes-c-class.webp",
-  "credit": "Alexander Migl",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_C-Class_All-Terrain_IAA_2021_1X7A0279.jpg",
-  "title": "File:Mercedes-Benz C-Class All-Terrain IAA 2021 1X7A0279.jpg"
- },
- "mercedes-e-class": {
-  "file": "mercedes-e-class.webp",
-  "credit": "Oleg Yunakov",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:200X_Mercedes-Benz_E-Class_Hearse.jpg",
-  "title": "File:200X Mercedes-Benz E-Class Hearse.jpg"
  },
  "mercedes-cla": {
   "file": "mercedes-cla.webp",
@@ -489,20 +426,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Audi_A1_1.2_TFSI_Ambition_S-line_%E2%80%93_Frontansicht,_14._April_2011,_Velbert.jpg",
   "title": "File:Audi A1 1.2 TFSI Ambition S-line – Frontansicht, 14. April 2011, Velbert.jpg"
  },
- "audi-a3": {
-  "file": "audi-a3.webp",
-  "credit": "Rudolf Stricker",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Audi_A3_front_20070324.jpg",
-  "title": "File:Audi A3 front 20070324.jpg"
- },
- "audi-a4": {
-  "file": "audi-a4.webp",
-  "credit": "Lothar Spurzem",
-  "license": "CC BY-SA 2.0 de",
-  "source": "https://commons.wikimedia.org/wiki/File:Audi_A4_B6_TDI_Cabrio_(2019-03-27_Sp_r).JPG",
-  "title": "File:Audi A4 B6 TDI Cabrio (2019-03-27 Sp r).JPG"
- },
  "audi-q2": {
   "file": "audi-q2.webp",
   "credit": "Vauxford",
@@ -517,33 +440,12 @@
   "source": "https://commons.wikimedia.org/wiki/File:2015_Audi_Q3_S_Line_TDi_Quattro_S-A_2.0_Front.jpg",
   "title": "File:2015 Audi Q3 S Line TDi Quattro S-A 2.0 Front.jpg"
  },
- "audi-q5": {
-  "file": "audi-q5.webp",
-  "credit": "Clément Bucco-Lechat",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Salon_de_l%27auto_de_Gen%C3%A8ve_2014_-_20140305_-_Audi_Q5_2.5_T_hybrid.jpg",
-  "title": "File:Salon de l'auto de Genève 2014 - 20140305 - Audi Q5 2.5 T hybrid.jpg"
- },
- "audi-q7": {
-  "file": "audi-q7.webp",
-  "credit": "Matti Blume",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Audi_Q7_V12_TDI,_EBACE_2018,_Le_Grand-Saconnex_(BL7C0651).jpg",
-  "title": "File:Audi Q7 V12 TDI, EBACE 2018, Le Grand-Saconnex (BL7C0651).jpg"
- },
  "lexus-nx": {
   "file": "lexus-nx.webp",
   "credit": "Alexander Migl",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Lexus_NX_450h%2B_(AAZH26)_Auto_Zuerich_2021_IMG_0444.jpg",
   "title": "File:Lexus NX 450h+ (AAZH26) Auto Zuerich 2021 IMG 0444.jpg"
- },
- "lexus-rx": {
-  "file": "lexus-rx.webp",
-  "credit": "Pawelweg",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:2021_Lexus_RX_300_Krakow.jpg",
-  "title": "File:2021 Lexus RX 300 Krakow.jpg"
  },
  "lexus-ux": {
   "file": "lexus-ux.webp",
@@ -565,5 +467,117 @@
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:2021_Lexus_IS_300_AWD,_front_3.26.21.jpg",
   "title": "File:2021 Lexus IS 300 AWD, front 3.26.21.jpg"
+ },
+ "mazda-2": {
+  "file": "mazda-2.webp",
+  "credit": "Ethan Llamas",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mazda2_1.5_Elite_sedan_2021.jpg",
+  "title": "File:Mazda2 1.5 Elite sedan 2021.jpg"
+ },
+ "ford-focus": {
+  "file": "ford-focus.webp",
+  "credit": "Markus Säynevirta",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ford_Focus_II_1.6_Ghia_4d_A_(NGL-850)_in_Haukilahti,_Espoo_(September_2019,_7).jpg",
+  "title": "File:Ford Focus II 1.6 Ghia 4d A (NGL-850) in Haukilahti, Espoo (September 2019, 7).jpg"
+ },
+ "hyundai-i35": {
+  "file": "hyundai-i35.webp",
+  "credit": "Alistair Fernandez",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hyundai_Elantra_2017_SE_Sedan_Front.jpg",
+  "title": "File:Hyundai Elantra 2017 SE Sedan Front.jpg"
+ },
+ "nissan-micra": {
+  "file": "nissan-micra.webp",
+  "credit": "Photograph by Mike Peel (www.mikepeel.net).",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nissan_Micra_2017_01.jpg",
+  "title": "File:Nissan Micra 2017 01.jpg"
+ },
+ "tesla-model3": {
+  "file": "tesla-model3.webp",
+  "credit": "Pangalau",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tesla_Model_3_(2023)_(Singapore).jpg",
+  "title": "File:Tesla Model 3 (2023) (Singapore).jpg"
+ },
+ "bmw-1-series": {
+  "file": "bmw-1-series.webp",
+  "credit": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:BMW_1_SERIES_(E87)_China_(2).jpg",
+  "title": "File:BMW 1 SERIES (E87) China (2).jpg"
+ },
+ "bmw-3-series": {
+  "file": "bmw-3-series.webp",
+  "credit": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:BMW_3_SERIES_(E46)_China_(1).jpg",
+  "title": "File:BMW 3 SERIES (E46) China (1).jpg"
+ },
+ "bmw-x5": {
+  "file": "bmw-x5.webp",
+  "credit": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2019_BMW_X5_M50d_Automatic_3.0.jpg",
+  "title": "File:2019 BMW X5 M50d Automatic 3.0.jpg"
+ },
+ "mini-cooper": {
+  "file": "mini-cooper.webp",
+  "credit": "DeFacto",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mini_Cooper_S_1964_(AJB_44B)_-_2016.jpg",
+  "title": "File:Mini Cooper S 1964 (AJB 44B) - 2016.jpg"
+ },
+ "mercedes-c-class": {
+  "file": "mercedes-c-class.webp",
+  "credit": "Crisco 1492",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2016_Mercedes-Benz_C-Class,_Windsor,_Ontario,_2025-07-01.jpg",
+  "title": "File:2016 Mercedes-Benz C-Class, Windsor, Ontario, 2025-07-01.jpg"
+ },
+ "mercedes-e-class": {
+  "file": "mercedes-e-class.webp",
+  "credit": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_E-CLASS_(W213)_China.jpg",
+  "title": "File:MERCEDES-BENZ E-CLASS (W213) China.jpg"
+ },
+ "audi-a3": {
+  "file": "audi-a3.webp",
+  "credit": "Peulle",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A3_silver_Drammen_9.9.2022.jpg",
+  "title": "File:Audi A3 silver Drammen 9.9.2022.jpg"
+ },
+ "audi-a4": {
+  "file": "audi-a4.webp",
+  "credit": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_A4_B9_sedans_(FL)_1X7A2439.jpg",
+  "title": "File:Audi A4 B9 sedans (FL) 1X7A2439.jpg"
+ },
+ "audi-q5": {
+  "file": "audi-q5.webp",
+  "credit": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:AUDI_Q5_8R_China.jpg",
+  "title": "File:AUDI Q5 8R China.jpg"
+ },
+ "audi-q7": {
+  "file": "audi-q7.webp",
+  "credit": "Alofok",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_q7_front_white.jpg",
+  "title": "File:Audi q7 front white.jpg"
+ },
+ "lexus-rx": {
+  "file": "lexus-rx.webp",
+  "credit": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lexus_RX_(AL10,_2022)_1X7A7245.jpg",
+  "title": "File:Lexus RX (AL10, 2022) 1X7A7245.jpg"
  }
 }
