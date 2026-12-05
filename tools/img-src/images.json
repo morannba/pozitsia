@@ -475,13 +475,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Mazda2_1.5_Elite_sedan_2021.jpg",
   "title": "File:Mazda2 1.5 Elite sedan 2021.jpg"
  },
- "ford-focus": {
-  "file": "ford-focus.webp",
-  "credit": "Markus Säynevirta",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Ford_Focus_II_1.6_Ghia_4d_A_(NGL-850)_in_Haukilahti,_Espoo_(September_2019,_7).jpg",
-  "title": "File:Ford Focus II 1.6 Ghia 4d A (NGL-850) in Haukilahti, Espoo (September 2019, 7).jpg"
- },
  "hyundai-i35": {
   "file": "hyundai-i35.webp",
   "credit": "Alistair Fernandez",
@@ -503,33 +496,12 @@
   "source": "https://commons.wikimedia.org/wiki/File:Tesla_Model_3_(2023)_(Singapore).jpg",
   "title": "File:Tesla Model 3 (2023) (Singapore).jpg"
  },
- "bmw-1-series": {
-  "file": "bmw-1-series.webp",
-  "credit": "Dinkun Chen",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:BMW_1_SERIES_(E87)_China_(2).jpg",
-  "title": "File:BMW 1 SERIES (E87) China (2).jpg"
- },
- "bmw-3-series": {
-  "file": "bmw-3-series.webp",
-  "credit": "Dinkun Chen",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:BMW_3_SERIES_(E46)_China_(1).jpg",
-  "title": "File:BMW 3 SERIES (E46) China (1).jpg"
- },
  "bmw-x5": {
   "file": "bmw-x5.webp",
   "credit": "Vauxford",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:2019_BMW_X5_M50d_Automatic_3.0.jpg",
   "title": "File:2019 BMW X5 M50d Automatic 3.0.jpg"
- },
- "mini-cooper": {
-  "file": "mini-cooper.webp",
-  "credit": "DeFacto",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Mini_Cooper_S_1964_(AJB_44B)_-_2016.jpg",
-  "title": "File:Mini Cooper S 1964 (AJB 44B) - 2016.jpg"
  },
  "mercedes-c-class": {
   "file": "mercedes-c-class.webp",
@@ -579,5 +551,33 @@
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Lexus_RX_(AL10,_2022)_1X7A7245.jpg",
   "title": "File:Lexus RX (AL10, 2022) 1X7A7245.jpg"
+ },
+ "ford-focus": {
+  "file": "ford-focus.webp",
+  "credit": "Ezarate",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:FordFocus-Tandil-ago2016.jpg",
+  "title": "File:FordFocus-Tandil-ago2016.jpg"
+ },
+ "bmw-1-series": {
+  "file": "bmw-1-series.webp",
+  "credit": "Charles from Port Chester, New York",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:BMW_1-Series_(F20)_118d_(2016)_(52089971480).jpg",
+  "title": "File:BMW 1-Series (F20) 118d (2016) (52089971480).jpg"
+ },
+ "bmw-3-series": {
+  "file": "bmw-3-series.webp",
+  "credit": "Charles from Port Chester, New York",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:BMW_3-Series_(F30)_320d_(2017)_(52858553486).jpg",
+  "title": "File:BMW 3-Series (F30) 320d (2017) (52858553486).jpg"
+ },
+ "mini-cooper": {
+  "file": "mini-cooper.webp",
+  "credit": "Handelsgeselschaft",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Austin_Mini_Cooper_S,_2015_Tour_Auto,_Toulouse.jpg",
+  "title": "File:Austin Mini Cooper S, 2015 Tour Auto, Toulouse.jpg"
  }
 }
