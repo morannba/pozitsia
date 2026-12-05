@@ -13,18 +13,19 @@ EN = {"toyota-chr": "Toyota C-HR", "mazda-cx5": "Mazda CX-5", "byd-atto3": "BYD 
       "hyundai-ioniq": "Hyundai Ioniq", "kia-ceed": "Kia Ceed", "toyota-rav4": "Toyota RAV4",
       "mazda-2": "Mazda2", "toyota-yaris": "Toyota Yaris", "toyota-corolla": "Toyota Corolla", "nissan-micra": "Nissan Micra 2017",
       "ford-focus": "Ford Focus", "tesla-model3": "Tesla Model 3", "volvo-xc60": "Volvo XC60", "volvo-xc40": "Volvo XC40",
-      "volvo-s60": "Volvo S60", "volvo-v40": "Volvo V40", "bmw-1-series": "BMW 1 Series", "bmw-3-series": "BMW 3 Series",
+      "volvo-s60": "Volvo S60", "volvo-v40": "Volvo V40", "bmw-1-series": "BMW 1 Series F20", "bmw-3-series": "BMW 3 Series F30",
       "bmw-5-series": "BMW 5 Series", "bmw-x1": "BMW X1", "bmw-x3": "BMW X3", "bmw-x5": "BMW X5", "bmw-x6": "BMW X6",
       "mini-cooper": "Mini Cooper", "mercedes-a-class": "Mercedes-Benz A-Class", "mercedes-c-class": "Mercedes-Benz C-Class",
       "mercedes-e-class": "Mercedes-Benz E-Class", "mercedes-cla": "Mercedes-Benz CLA", "mercedes-gla": "Mercedes-Benz GLA",
       "mercedes-glc": "Mercedes-Benz GLC", "mercedes-gle": "Mercedes-Benz GLE", "audi-a1": "Audi A1", "audi-a3": "Audi A3",
       "audi-a4": "Audi A4", "audi-q2": "Audi Q2", "audi-q3": "Audi Q3", "audi-q5": "Audi Q5", "audi-q7": "Audi Q7",
       "lexus-nx": "Lexus NX", "lexus-rx": "Lexus RX", "lexus-ux": "Lexus UX", "lexus-ct": "Lexus CT", "lexus-is": "Lexus IS"}
-REDO = {"ford-focus", "nissan-micra", "tesla-model3", "hyundai-i35", "mazda-2", "bmw-1-series", "bmw-3-series", "bmw-x5", "mini-cooper",
+REDO = {"ford-focus", "bmw-1-series", "bmw-3-series", "mini-cooper"}
+_OLD_REDO = {"ford-focus", "nissan-micra", "tesla-model3", "hyundai-i35", "mazda-2", "bmw-1-series", "bmw-3-series", "bmw-x5", "mini-cooper",
         "mercedes-c-class", "mercedes-e-class", "audi-a3", "audi-a4", "audi-q5", "audi-q7", "lexus-rx"}
 REJECTED = set()  # source pages rejected on review; filled from images.json before popping REDO
 MIN_YEAR = {}  # rejected on review 2026-12-05: race car, 2000 model, chrome wrap, duplicate
-BAD = re.compile(r"interior|innen|cockpit|dashboard|engine|motor|badge|logo|emblem|wheel|rim|seats|trunk|boot|rear|heck|back|detail|light|lamp|steering|crash|wreck|accident|police|taxi|rally|race|tuning|concept|prototype|\btoy\b|btcc|wrap|chrome|hearse|estate|all.?terrain|shooting|touring|cabrio|convertible|roadster|interior|innenraum|model car|miniature|museum", re.I)
+BAD = re.compile(r"interior|innen|cockpit|dashboard|engine|motor|badge|logo|emblem|wheel|rim|seats|trunk|boot|rear|heck|back|detail|light|lamp|steering|crash|wreck|accident|police|taxi|rally|race|tuning|concept|prototype|\btoy\b|btcc|wrap|chrome|hearse|estate|all.?terrain|shooting|touring|cabrio|convertible|roadster|interior|innenraum|e87|e46|e90|\bmk ?[12]\b|focus ii\b|focus i\b|1964|19[5-9][0-9]|200[0-9]|classic|vintage|model car|miniature|museum", re.I)
 NEG = {"cross", "crossover", "sport", "sportback", "coupe", "cabrio", "cabriolet", "convertible", "avant", "allroad", "touring", "gran", "amg", "m", "van", "wagon", "estate", "kombi", "variant", "gti", "gte", "r", "type", "n", "st", "rs", "plug", "phev", "hev"}
 OK_LIC = re.compile(r"^(cc[- ]by(-sa)?[- ]?\d|cc0|public domain|pd)", re.I)
 def get(params):
