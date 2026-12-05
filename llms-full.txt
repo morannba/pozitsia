@@ -1,6 +1,6 @@
 # תיק רכב (https://tikrehev.co.il)
 
-> אתר נתונים בעברית על רכבים משומשים בישראל. לכל דגם ושנת ייצור: כמה רכבים עוד על הכביש וכמה ירדו ממנו (מושווה לממוצע של אותה שנת ייצור), קילומטראז' חציוני בטסט האחרון, מספר ידיים, אחוז רכבים שהגיעו מליסינג או השכרה, ריקולים ורכבים שלא תוקנו, צריכת דלק ומערכות בטיחות לפי גימור, ומחיר מחירון כשהרכב היה חדש. כל הנתונים מחושבים מהמאגרים הפתוחים של משרד התחבורה ב-data.gov.il ומתעדכנים מעת לעת (עדכון אחרון 03.12.2026).
+> אתר נתונים בעברית על רכבים משומשים בישראל. לכל דגם ושנת ייצור: כמה רכבים עוד על הכביש וכמה ירדו ממנו (מושווה לממוצע של אותה שנת ייצור), קילומטראז' חציוני בטסט האחרון, מספר ידיים, אחוז רכבים שהגיעו מליסינג או השכרה, ריקולים ורכבים שלא תוקנו, צריכת דלק ומערכות בטיחות לפי גימור, ומחיר מחירון כשהרכב היה חדש. כל הנתונים מחושבים מהמאגרים הפתוחים של משרד התחבורה ב-data.gov.il ומתעדכנים מעת לעת (עדכון אחרון 05.12.2026).
 
 English summary: Israeli used-car data site in Hebrew. 83 popular models and 756 model-years, each with survival rate vs the same production year, median odometer at last inspection, number of owners, ex-lease share, recalls and unfixed cars, fuel consumption and safety systems per trim, and original list price. Source: Israel Ministry of Transport open data (data.gov.il). Statistics describe all cars of a model-year, not a specific vehicle.
 
