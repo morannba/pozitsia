@@ -1,0 +1,32 @@
+{
+ "slug": "rechev-chesachoni-bedelek-yad-2",
+ "kw": "רכב חסכוני בדלק יד 2",
+ "vol": "לא נמדד (צריך Keyword Planner)",
+ "title": "רכב חסכוני בדלק יד 2: הדגמים שצורכים הכי מעט",
+ "crumb": "רכב חסכוני בדלק",
+ "picks": [
+  {
+   "id": "fuel",
+   "filter": {
+    "min_cars": 3000,
+    "need_l100": true
+   },
+   "sort": "l100",
+   "limit": 15,
+   "cols": [
+    "l100_med",
+    "l100",
+    "off",
+    "owners",
+    "price"
+   ]
+  }
+ ],
+ "status": "draft",
+ "published": "2026-12-07",
+ "desc": "",
+ "h1": "רכב חסכוני בדלק יד 2: הדגמים שצורכים הכי מעט",
+ "lede": "",
+ "sections": [],
+ "faq": []
+}

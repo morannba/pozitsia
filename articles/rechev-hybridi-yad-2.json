@@ -1,0 +1,34 @@
+{
+ "slug": "rechev-hybridi-yad-2",
+ "kw": "רכב היברידי יד 2",
+ "vol": "KD 41, + השוואת רכבים היברידיים 140",
+ "title": "רכב היברידי יד 2: אילו דגמים הכי כדאי",
+ "crumb": "רכב היברידי יד 2",
+ "picks": [
+  {
+   "id": "hybrid",
+   "filter": {
+    "hybrid": true,
+    "hybrid_share": 0.4,
+    "min_cars": 1000,
+    "need_l100": true
+   },
+   "sort": "off",
+   "limit": 12,
+   "cols": [
+    "off",
+    "owners",
+    "lease",
+    "l100",
+    "price"
+   ]
+  }
+ ],
+ "status": "draft",
+ "published": "2026-12-07",
+ "desc": "",
+ "h1": "רכב היברידי יד 2: אילו דגמים הכי כדאי",
+ "lede": "",
+ "sections": [],
+ "faq": []
+}

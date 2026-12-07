@@ -1,0 +1,34 @@
+{
+ "slug": "rechev-mishpachti-mumlatz-yad-2",
+ "kw": "רכב משפחתי מומלץ יד 2",
+ "vol": "670 + רכב משפחתי יד שניה",
+ "title": "רכב משפחתי מומלץ יד 2: מה הנתונים אומרים",
+ "crumb": "רכב משפחתי מומלץ",
+ "picks": [
+  {
+   "id": "compact",
+   "filter": {
+    "segments": [
+     "compact"
+    ],
+    "min_cars": 3000
+   },
+   "sort": "off",
+   "limit": 12,
+   "cols": [
+    "off",
+    "owners",
+    "lease",
+    "l100",
+    "price"
+   ]
+  }
+ ],
+ "status": "draft",
+ "published": "2026-12-07",
+ "desc": "",
+ "h1": "רכב משפחתי מומלץ יד 2: מה הנתונים אומרים",
+ "lede": "",
+ "sections": [],
+ "faq": []
+}
