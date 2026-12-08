@@ -83,10 +83,13 @@ for f in sorted(os.listdir(ART)):
               f"{GLOSSARY}\n\n{RULES}\n\n{FORMAT}")
     t = time.time()
     print("drafting:", art["slug"], "...", flush=True)
-    try:
-        d = ask(prompt)
-    except Exception as ex:
-        print("  failed:", ex); continue
+    d = None
+    for attempt in range(1, 5):  # Ollama sometimes cuts off with HTTP 500; retrying works
+        try:
+            d = ask(prompt); break
+        except Exception as ex:
+            print(f"  attempt {attempt} failed:", ex); time.sleep(5)
+    if d is None: continue
     d["_model"], d["_seconds"], d["_facts"] = a.model, round(time.time() - t), facts
     json.dump(d, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"  saved {dst} ({d['_seconds']}s)")
