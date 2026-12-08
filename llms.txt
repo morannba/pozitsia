@@ -1,6 +1,6 @@
 # תיק רכב (https://tikrehev.co.il)
 
-> אתר נתונים בעברית על רכבים משומשים בישראל. לכל דגם ושנת ייצור: כמה רכבים עוד על הכביש וכמה ירדו ממנו (מושווה לממוצע של אותה שנת ייצור), קילומטראז' חציוני בטסט האחרון, מספר ידיים, אחוז רכבים שהגיעו מליסינג או השכרה, ריקולים ורכבים שלא תוקנו, צריכת דלק ומערכות בטיחות לפי גימור, ומחיר מחירון כשהרכב היה חדש. כל הנתונים מחושבים מהמאגרים הפתוחים של משרד התחבורה ב-data.gov.il ומתעדכנים מעת לעת (עדכון אחרון 05.12.2026).
+> אתר נתונים בעברית על רכבים משומשים בישראל. לכל דגם ושנת ייצור: כמה רכבים עוד על הכביש וכמה ירדו ממנו (מושווה לממוצע של אותה שנת ייצור), קילומטראז' חציוני בטסט האחרון, מספר ידיים, אחוז רכבים שהגיעו מליסינג או השכרה, ריקולים ורכבים שלא תוקנו, צריכת דלק ומערכות בטיחות לפי גימור, ומחיר מחירון כשהרכב היה חדש. כל הנתונים מחושבים מהמאגרים הפתוחים של משרד התחבורה ב-data.gov.il ומתעדכנים מעת לעת (עדכון אחרון 08.12.2026).
 
 English summary: Israeli used-car data site in Hebrew. 83 popular models and 756 model-years, each with survival rate vs the same production year, median odometer at last inspection, number of owners, ex-lease share, recalls and unfixed cars, fuel consumption and safety systems per trim, and original list price. Source: Israel Ministry of Transport open data (data.gov.il). Statistics describe all cars of a model-year, not a specific vehicle.
 
@@ -18,6 +18,11 @@ English summary: Israeli used-car data site in Hebrew. 83 popular models and 756
 - [מה לבדוק לפני קניית רכב יד 2](https://tikrehev.co.il/guides/buying-checklist.html)
 - [ריקול לרכב: איך בודקים לפי מספר רכב](https://tikrehev.co.il/guides/recalls.html)
 - [רכב שהגיע מליסינג: כדאי לקנות?](https://tikrehev.co.il/guides/ex-lease.html)
+- [ג'יפונים מומלצים יד 2: הדגמים שהנתונים ממליצים עליהם](https://tikrehev.co.il/articles/jeeponim-mumlatzim-yad-2.html)
+- [רכבים בטיחותיים יד 2: מי מגיע עם הכי הרבה מערכות בטיחות](https://tikrehev.co.il/articles/rechavim-betichutiyim-yad-2.html)
+- [רכב חסכוני בדלק יד 2: הדגמים שצורכים הכי מעט](https://tikrehev.co.il/articles/rechev-chesachoni-bedelek-yad-2.html)
+- [רכב היברידי יד 2: אילו דגמים הכי כדאי](https://tikrehev.co.il/articles/rechev-hybridi-yad-2.html)
+- [רכב משפחתי מומלץ יד 2: מה הנתונים אומרים](https://tikrehev.co.il/articles/rechev-mishpachti-mumlatz-yad-2.html)
 
 ## דגמים
 
