@@ -18,6 +18,7 @@ ap.add_argument("--gtm-id", default="", help="Google Tag Manager container id, e
 ap.add_argument("--ga-id", default="", help="GA4 measurement id, e.g. G-XXXXXXX")
 ap.add_argument("--articles", default="", help="dir of long-tail article JSON files (see longtail.py)")
 ap.add_argument("--images", default="", help="images.json: {slug: {file, credit, license, source}}; files copied under img/")
+ap.add_argument("--no-segment-years", action="store_true", help="skip segment x year pages (staged rollout)")
 ap.add_argument("--prev", default="", help="currently published site dir: keeps datePublished, keeps old pages' date when nothing but the date changed, keeps old comparison pairs")
 a = ap.parse_args()
 D = json.load(open(a.agg, encoding="utf-8"))
@@ -383,7 +384,7 @@ def rank_of(m, q, slug):
 # segment x year: every segment with at least 3 models in that production year
 SEG_YEARS = {(sg, y): sorted(((m, q) for m, q in ALL if m["segment"] == sg and q["year"] == y), key=lambda t: -t[1]["cars"])
              for sg in SEG_HE for y in BASE}
-SEG_YEARS = {k: v for k, v in SEG_YEARS.items() if len(v) >= 3}
+SEG_YEARS = {k: v for k, v in SEG_YEARS.items() if len(v) >= 3 and not a.no_segment_years}
 def segyear_link(sg, y, root="../"): return f"{root}segments/{sg}-{y}.html" if (sg, y) in SEG_YEARS else None
 
 def more_links(m, y):

@@ -64,7 +64,8 @@ jobs:
           python generator/scripts/build_site.py /tmp/model_years.json /tmp/out \
             --site-url https://tikrehev.co.il --gtm-id GTM-PWDW29TH --contact-email morannba@gmail.com \
             --lead-endpoint https://check.growthwithmoran.com/api/car-lead \
-            --articles generator/articles --images generator/images.json --prev .
+            --articles generator/articles --images generator/images.json --prev . \
+            --no-segment-years          # stage 1 (2026-12-10): segment x year pages come in stage 2
           cp -a /tmp/out/. ./
 
       - name: Commit and push
