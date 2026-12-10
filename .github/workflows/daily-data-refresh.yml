@@ -6,9 +6,6 @@ on:
   schedule:
     - cron: "30 1 * * *"     # 03:30 Israel time in winter, 04:30 in summer
   workflow_dispatch:
-  push:                      # TEMP: test run on the PR branch, removed before merge
-    branches: [claude/project-thread-08ekks]
-    paths: [.github/workflows/daily-data-refresh.yml]
 
 permissions:
   contents: write
