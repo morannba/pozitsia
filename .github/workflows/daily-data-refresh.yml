@@ -1,0 +1,77 @@
+name: Daily data refresh (data.gov.il)
+
+# Rebuilds every page of tikrehev.co.il from the Ministry of Transport open data, once a day.
+# Pages whose data did not change keep their old "updated" date (build_site.py --prev .).
+on:
+  schedule:
+    - cron: "30 1 * * *"     # 03:30 Israel time in winter, 04:30 in summer
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch datasets from data.gov.il
+        run: |
+          set -e
+          mkdir -p DATA
+          S=generator/scripts
+          # the three big datasets in parallel; the scripts retry and resume on throttling
+          python $S/fetch_registry.py DATA/registry.csv.gz > DATA/log_registry.txt 2>&1 & P1=$!
+          python $S/fetch_dataset.py 56063a99-8a3e-4ff4-912e-5966c0279bad DATA/history.jsonl.gz > DATA/log_history.txt 2>&1 & P2=$!
+          python $S/fetch_dataset.py bb2355dc-9ec7-4f06-9c3f-3344672171da DATA/owners.jsonl.gz > DATA/log_owners.txt 2>&1 & P3=$!
+          python $S/fetch_dataset.py 2c33523f-87aa-44ec-a736-edbb0a82975e DATA/recalls.jsonl.gz
+          python $S/fetch_dataset.py 5e87a7a1-2f6f-41c1-8aec-7216d52a6cf6 DATA/quantities.jsonl.gz
+          python $S/fetch_dataset.py 39f455bf-6db0-4926-859d-017f34eacbcb DATA/prices.jsonl.gz
+          python $S/fetch_dataset.py 142afde2-6228-49f9-8a29-9b6c3a0cbe40 DATA/catalog.jsonl.gz
+          python $S/fetch_dataset.py 36bf1404-0be4-49d2-82dc-2f1ead4a8b93 DATA/open_recalls.jsonl.gz
+          ln -sf catalog.jsonl.gz DATA/catalog_full.jsonl.gz
+          for p in $P1 $P2 $P3; do wait $p || { tail -n 20 DATA/log_*.txt; exit 1; }; done
+          tail -qn 1 DATA/log_*.txt
+          ls -la DATA
+
+      - name: Aggregate
+        run: python generator/scripts/aggregate.py DATA /tmp/model_years.json
+
+      - name: Sanity check (never publish a broken or partial dataset)
+        run: |
+          python - <<'PY'
+          import json, re
+          d = json.load(open("/tmp/model_years.json", encoding="utf-8"))
+          new = {f'{m["slug"]}/{q["year"]}.html' for m in d["models"] for q in m["years"]}
+          live = set(re.findall(r"tikrehev\.co\.il/([a-z0-9-]+/\d{4}\.html)<", open("sitemap.xml", encoding="utf-8").read()))
+          print(f"model-year pages: {len(new)} new vs {len(live)} live")
+          assert len(d["models"]) >= 150, "too few models: the registry download is probably partial"
+          assert len(new) >= 0.95 * len(live), "more than 5% of model-year pages would disappear"
+          PY
+
+      - name: Build site
+        run: |
+          python generator/scripts/build_site.py /tmp/model_years.json /tmp/out \
+            --site-url https://tikrehev.co.il --gtm-id GTM-PWDW29TH --contact-email morannba@gmail.com \
+            --lead-endpoint https://check.growthwithmoran.com/api/car-lead \
+            --articles generator/articles --images generator/images.json --prev .
+          cp -a /tmp/out/. ./
+
+      - name: Commit and push
+        run: |
+          git config user.name "tikrehev-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!DATA'
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -q -m "Daily data refresh $(date -u +%Y-%m-%d)"
+          git push
