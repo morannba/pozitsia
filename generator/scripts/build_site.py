@@ -18,6 +18,7 @@ ap.add_argument("--gtm-id", default="", help="Google Tag Manager container id, e
 ap.add_argument("--ga-id", default="", help="GA4 measurement id, e.g. G-XXXXXXX")
 ap.add_argument("--articles", default="", help="dir of long-tail article JSON files (see longtail.py)")
 ap.add_argument("--images", default="", help="images.json: {slug: {file, credit, license, source}}; files copied under img/")
+ap.add_argument("--indexable", default="", help="file with the URLs open to Google, one per line; every other page gets noindex and stays out of the sitemap (gradual waves)")
 ap.add_argument("--no-segment-years", action="store_true", help="skip segment x year pages (staged rollout)")
 ap.add_argument("--prev", default="", help="currently published site dir: keeps datePublished, keeps old pages' date when nothing but the date changed, keeps old comparison pairs")
 a = ap.parse_args()
@@ -51,6 +52,8 @@ def OWN(y): return "ידיים בממוצע"
 def name(m): return f"{m['brand']} {m['model']}"
 SEG_HE = {"mini": "מיני", "small": "קטנים", "compact": "משפחתיים", "suv": "פנאי-שטח", "mpv": "משפחתיים גדולים", "premium": "פרימיום", "psuv": "פנאי-שטח יוקרתיים"}
 PREV = a.prev
+INDEXABLE = {l.strip() for l in open(a.indexable, encoding="utf-8") if l.strip()} if a.indexable else None
+def indexable(url): return INDEXABLE is None or url in INDEXABLE
 def prev_doc(url):
     p = os.path.join(PREV, url) if PREV else ""
     return open(p, encoding="utf-8").read() if p and os.path.exists(p) else None
@@ -293,7 +296,7 @@ def page(title, desc, canonical, body, depth, jsonld=None):
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in [wp] + list(jsonld or []))
     return f"""<!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}/{canonical}">
+<title>{e(title)}</title>{"" if indexable(canonical) else '<meta name="robots" content="noindex,follow">'}<meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}/{canonical}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:locale" content="he_IL"><meta property="article:modified_time" content="{TODAY.isoformat()}">{(lambda mm: f'<meta property="og:image" content="{SITE}/img/{mm.group(1)}">' if mm else "")(re.search(r'<img src="(?:\.\./)*img/([^"]+)"', body))}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Assistant:wght@400;600;700&display=swap">
@@ -1263,7 +1266,7 @@ if IMAGES:
         src = os.path.join(os.path.dirname(os.path.abspath(a.images)), im["file"])
         if os.path.exists(src): shutil.copy(src, os.path.join(a.out, "img", im["file"]))
 open(os.path.join(a.out, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-    + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{LASTMOD[u]}</lastmod></url>" for u, _ in out) + "</urlset>\n")
+    + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{LASTMOD[u]}</lastmod></url>" for u, _ in out if indexable(u)) + "</urlset>\n")
 AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot"]
 open(os.path.join(a.out, "robots.txt"), "w").write("".join(f"User-agent: {b}\nAllow: /\n\n" for b in AI_BOTS) + f"User-agent: *\nAllow: /\nDisallow: /generator/\n\nSitemap: {SITE}/sitemap.xml\n")
 def llms_txt(full=False):
