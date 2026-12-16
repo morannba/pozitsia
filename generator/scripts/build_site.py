@@ -17,6 +17,7 @@ ap.add_argument("--contact-email", default="", help="contact address shown on th
 ap.add_argument("--gtm-id", default="", help="Google Tag Manager container id, e.g. GTM-XXXXXXX")
 ap.add_argument("--ga-id", default="", help="GA4 measurement id, e.g. G-XXXXXXX")
 ap.add_argument("--articles", default="", help="dir of long-tail article JSON files (see longtail.py)")
+ap.add_argument("--experts", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "experts"), help="dir of expert reviewer JSON files (see generator/experts/README.md)")
 ap.add_argument("--images", default="", help="images.json: {slug: {file, credit, license, source}}; files copied under img/")
 ap.add_argument("--indexable", default="", help="file with the URLs open to Google, one per line; every other page gets noindex and stays out of the sitemap (gradual waves)")
 ap.add_argument("--no-segment-years", action="store_true", help="skip segment x year pages (staged rollout)")
@@ -1159,6 +1160,63 @@ ARTICLES = LT.load_articles(a.articles)
 for _x in ARTICLES: ART_PUB[f'articles/{_x["slug"]}.html'] = _x.get("published", TODAY.isoformat())
 ART_PUB["articles/index.html"] = min(ART_PUB.values()) if ARTICLES else TODAY.isoformat()
 
+# ---------- expert reviewers (generator/experts/<slug>.json, only status "published" is built or linked) ----------
+EXPERTS = {}
+if os.path.isdir(a.experts):
+    for _fn in sorted(os.listdir(a.experts)):
+        if _fn.endswith(".json"):
+            _x = json.load(open(os.path.join(a.experts, _fn), encoding="utf-8")); _x["slug"] = _fn[:-5]
+            if _x.get("status") == "published": EXPERTS[_x["slug"]] = _x
+for _x in ARTICLES:
+    if _x.get("reviewed_by") and _x["reviewed_by"] not in EXPERTS: print(f'warning: {_x["slug"]}: reviewer {_x["reviewed_by"]} is not a published expert, no review line')
+HE_MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
+def he_date(iso): d = datetime.date.fromisoformat(iso); return f"{d.day} ב{HE_MONTHS[d.month - 1]} {d.year}"
+
+def person_ld(x, full=False):
+    url = f'{SITE}/experts/{x["slug"]}.html'
+    d = {"@type": "Person", "@id": url + "#person", "name": x["name"], "url": url}
+    if x.get("job_title"): d["jobTitle"] = x["job_title"]
+    same = [u for u in (x.get("linkedin"), x.get("website"), *x.get("same_as", [])) if u]
+    if same: d["sameAs"] = same
+    if not full: return d
+    if x.get("org"): d["worksFor"] = {"@type": "Organization", "name": x["org"], **({"url": x["org_url"]} if x.get("org_url") else {})}
+    if x.get("photo"): d["image"] = f'{SITE}/{x["photo"].lstrip("/")}'
+    if x.get("areas"): d["knowsAbout"] = x["areas"]
+    if x.get("credentials"): d["hasCredential"] = [{"@type": "EducationalOccupationalCredential", "name": c} for c in x["credentials"]]
+    if x.get("bio"): d["description"] = re.sub(r"<[^>]+>", "", x["bio"])[:300]
+    return d
+
+def review_line(x, url):
+    rv = EXPERTS.get(x.get("reviewed_by"))
+    if not rv: return "", []
+    rd = x.get("reviewed") or x.get("published") or TODAY.isoformat()
+    ttl = rv.get("short_title") or rv.get("job_title")
+    html_ = (f'<p class="upd"><b style="color:var(--ink,#111)">&#10003;</b> נבדק על ידי <a href="../experts/{rv["slug"]}.html">{e(rv["name"])}</a>'
+             + (f', {e(ttl)}' if ttl else "") + f' · {he_date(rd)}</p>')
+    # reviewedBy / lastReviewed belong to WebPage in schema.org
+    return html_, [{"@context": "https://schema.org", "@type": "WebPage", "@id": f"{SITE}/{url}", "url": f"{SITE}/{url}", "reviewedBy": person_ld(rv), "lastReviewed": rd}]
+
+def expert_page(x):
+    url = f'experts/{x["slug"]}.html'
+    rev = [y for y in ARTICLES if y.get("reviewed_by") == x["slug"]]
+    links = "".join(f'<a href="{e(u)}" rel="noopener" target="_blank">{e(t)}</a>' for t, u in (("לינקדאין", x.get("linkedin")), (x.get("org") or "אתר", x.get("website"))) if u)
+    img = f'<img src="../{e(x["photo"].lstrip("/"))}" alt="{e(x["name"])}" width="140" height="140" style="border-radius:50%;object-fit:cover;float:left;margin:0 0 10px 16px">' if x.get("photo") else ""
+    body = (f'<div><div class="crumbs"><a href="../index.html">דף הבית</a> › <a href="index.html">המומחים שלנו</a> › {e(x["name"])}</div>{img}<h1>{e(x["name"])}</h1>'
+            f'<p class="lede">{e(x.get("job_title", ""))}{", " + e(x["org"]) if x.get("org") else ""}</p>' + (f'<div class="related">{links}</div>' if links else "") + '</div>'
+            + (f'<section class="card"><h2>אודות</h2>{x["bio"]}</section>' if x.get("bio") else "")
+            + ('<section class="card"><h2>הסמכות וניסיון</h2><ul>' + "".join(f"<li>{e(c)}</li>" for c in x["credentials"]) + '</ul></section>' if x.get("credentials") else "")
+            + (f'<section class="card"><h2>תחומי מומחיות</h2><p>{e(", ".join(x["areas"]))}</p></section>' if x.get("areas") else "")
+            + ('<section class="card"><h2>מאמרים שבדק</h2><div class="related">' + "".join(f'<a href="../articles/{y["slug"]}.html">{e(y["h1"])}</a>' for y in rev) + '</div></section>' if rev else "")
+            + f'<p class="upd">המומחים שלנו בודקים את המאמרים לדיוק מקצועי. {e(a.site_name)} הוא אתר עצמאי שמבוסס על נתוני משרד התחבורה.</p>')
+    ld = [{"@context": "https://schema.org", "@type": "ProfilePage", "url": f"{SITE}/{url}", "mainEntity": person_ld(x, full=True)}]
+    return url, page(f'{x["name"]}, {x.get("job_title", "מומחה")} | {a.site_name}', x.get("meta_description") or f'{x["name"]} בודק את המאמרים באתר {a.site_name}.', url, body, 1, ld)
+
+def experts_index():
+    url = "experts/index.html"
+    items = "".join(f'<a href="{x["slug"]}.html">{e(x["name"])}: {e(x.get("job_title", ""))}</a>' for x in EXPERTS.values())
+    body = f'<div><div class="crumbs"><a href="../index.html">דף הבית</a> › המומחים שלנו</div><h1>המומחים שבודקים את המאמרים</h1><p class="lede">אנשי מקצוע מתחום הרכב שבודקים את המאמרים באתר לפני ואחרי פרסום.</p></div><section class="card"><div class="related">{items}</div></section>'
+    return url, page(f"המומחים שלנו | {a.site_name}", f"אנשי המקצוע שבודקים את המאמרים באתר {a.site_name}.", url, body, 1)
+
 def article_page(x):
     url = f'articles/{x["slug"]}.html'
     tables = {p["id"]: LT.table_html(LT.pick_rows(MODELS, BASE, p), p.get("cols", ["off", "owners", "lease", "l100", "price"]), e) for p in x.get("picks", [])}
@@ -1174,7 +1232,9 @@ def article_page(x):
         {"@type": "ListItem", "position": 1, "name": "דף הבית", "item": f"{SITE}/index.html"},
         {"@type": "ListItem", "position": 2, "name": "מאמרים", "item": f"{SITE}/articles/index.html"},
         {"@type": "ListItem", "position": 3, "name": x["crumb"], "item": f"{SITE}/{url}"}]})
-    body = f'<div><div class="crumbs"><a href="../index.html">דף הבית</a> › <a href="index.html">מאמרים</a> › {e(x["crumb"])}</div><h1>{e(x["h1"])}</h1><p class="lede">{x["lede"]}</p></div>{secs}'
+    rl, rld = review_line(x, url)
+    ld += rld
+    body = f'<div><div class="crumbs"><a href="../index.html">דף הבית</a> › <a href="index.html">מאמרים</a> › {e(x["crumb"])}</div><h1>{e(x["h1"])}</h1>{rl}<p class="lede">{x["lede"]}</p></div>{secs}'
     return url, page(f'{x["title"]} | {a.site_name}', x["desc"], url, body, 1, ld)
 
 def articles_index():
@@ -1191,6 +1251,7 @@ for m in MODELS:
     out += [model_year_page(m, p, m["years"]) for p in m["years"]]
 out += EXTRA
 if ARTICLES: out += [article_page(x) for x in ARTICLES] + [articles_index()]
+if EXPERTS: out += [expert_page(x) for x in EXPERTS.values()] + [experts_index()]
 out += [brand_page(bs) for bs in BRANDS] + [year_page(y) for y in YEARS] + [segment_page(sg) for sg in SEGS] + [segment_year_page(sg, y) for sg, y in SEG_YEARS] + [ranking_page(rk) for rk in RANKINGS]
 LASTMOD = {}
 def _norm(doc, iso, he):                       # blank out only the "updated" date, never datePublished

@@ -1,0 +1,16 @@
+{
+  "status": "draft",
+  "name": "משה כהן",
+  "job_title": "שמאי רכב מוסמך",
+  "short_title": "שמאי רכב מוסמך",
+  "org": "כהן שמאות רכב",
+  "org_url": "https://example.co.il",
+  "website": "https://example.co.il",
+  "linkedin": "https://www.linkedin.com/in/example",
+  "same_as": [],
+  "photo": "img/experts/moshe-cohen.jpg",
+  "credentials": ["שמאי רכב מוסמך מטעם משרד התחבורה", "20 שנות ניסיון בבדיקת רכבים משומשים"],
+  "areas": ["בדיקת רכב לפני קנייה", "הערכת שווי רכב", "נזקי תאונות"],
+  "bio": "<p>משה בודק רכבים משומשים לפני קנייה מאז 2005.</p>",
+  "meta_description": "משה כהן, שמאי רכב מוסמך, בודק את המאמרים באתר תיק רכב."
+}
