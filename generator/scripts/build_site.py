@@ -1203,7 +1203,7 @@ def expert_page(x):
     img = f'<img src="../{e(x["photo"].lstrip("/"))}" alt="{e(x["name"])}" width="140" height="140" style="border-radius:50%;object-fit:cover;float:left;margin:0 0 10px 16px">' if x.get("photo") else ""
     body = (f'<div><div class="crumbs"><a href="../index.html">דף הבית</a> › <a href="index.html">המומחים שלנו</a> › {e(x["name"])}</div>{img}<h1>{e(x["name"])}</h1>'
             f'<p class="lede">{e(x.get("job_title", ""))}{", " + e(x["org"]) if x.get("org") else ""}</p>' + (f'<div class="related">{links}</div>' if links else "") + '</div>'
-            + (f'<section class="card"><h2>קצת עליו</h2>{x["bio"]}</section>' if x.get("bio") else "")
+            + (f'<section class="card"><h2>אודות</h2>{x["bio"]}</section>' if x.get("bio") else "")
             + ('<section class="card"><h2>הסמכות וניסיון</h2><ul>' + "".join(f"<li>{e(c)}</li>" for c in x["credentials"]) + '</ul></section>' if x.get("credentials") else "")
             + (f'<section class="card"><h2>תחומי מומחיות</h2><p>{e(", ".join(x["areas"]))}</p></section>' if x.get("areas") else "")
             + ('<section class="card"><h2>מאמרים שבדק</h2><div class="related">' + "".join(f'<a href="../articles/{y["slug"]}.html">{e(y["h1"])}</a>' for y in rev) + '</div></section>' if rev else "")
