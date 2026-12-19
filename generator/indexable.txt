@@ -1222,3 +1222,4 @@ skoda-superb/2017.html
 skoda-superb/2021.html
 skoda-superb/2018.html
 skoda-kamiq/index.html
+accessories/tesla.html
