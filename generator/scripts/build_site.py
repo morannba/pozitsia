@@ -17,6 +17,7 @@ ap.add_argument("--contact-email", default="", help="contact address shown on th
 ap.add_argument("--gtm-id", default="", help="Google Tag Manager container id, e.g. GTM-XXXXXXX")
 ap.add_argument("--ga-id", default="", help="GA4 measurement id, e.g. G-XXXXXXX")
 ap.add_argument("--articles", default="", help="dir of long-tail article JSON files (see longtail.py)")
+ap.add_argument("--accessories", default="", help="dir of accessory-page JSON files (affiliate product lists, see accessory_page)")
 ap.add_argument("--images", default="", help="images.json: {slug: {file, credit, license, source}}; files copied under img/")
 ap.add_argument("--indexable", default="", help="file with the URLs open to Google, one per line; every other page gets noindex and stays out of the sitemap (gradual waves)")
 ap.add_argument("--no-segment-years", action="store_true", help="skip segment x year pages (staged rollout)")
@@ -288,7 +289,7 @@ def page(title, desc, canonical, body, depth, jsonld=None):
     title, desc, body = (re.sub(r"(?<![\u0590-\u05FF])([בלוכמהש])(?=BYD)", r"\1-", t) for t in (title, desc, body))
     root = "../" * depth
     pub = published(canonical)
-    if depth:  # visible date under the h1, like news/info sites; Google reads it together with the schema below
+    if depth and not canonical.startswith("accessories/"):  # visible date under the h1, like news/info sites; Google reads it together with the schema below
         body = body.replace("</h1>", f'</h1><p class="upd">עודכן: <time datetime="{TODAY.isoformat()}">{TODAY_HE}</time> · נתוני משרד התחבורה</p>', 1)
     kind = "Article" if canonical.startswith(("guides/", "info/", "articles/")) and not canonical.endswith("articles/index.html") else "WebPage"
     wp = {"@context": "https://schema.org", "@type": kind, "@id": f"{SITE}/{canonical}#page", "url": f"{SITE}/{canonical}",
@@ -793,6 +794,7 @@ def hub_page(m):
 <p class="note">ק"מ, ידיים וליסינג קיימים במאגר הציבורי רק לרכבים מ-2017 ואילך, לכן בשנים קודמות מופיע "–".</p>
 <p class="note">לפי קטלוג הדגמים ומאגר הרישוי. כשמחפשים מודעה, כדאי לבדוק שהמנוע והגימור תואמים לשנה.</p></section>
 {lead_box("finance", n, "יד 2")}
+{accessory_box(m)}
 <section class="card"><h2>שאלות נפוצות</h2>{faq_html}</section>
 <section class="card"><h2>דגמים {SEG_HE[m['segment']]} נוספים</h2><div class="related">{''.join(f'<a href="../{o["slug"]}/index.html">{e(name(o))} יד 2</a>' for o in MODELS if o["segment"] == m["segment"] and o is not m)}</div></section>
 <section class="card"><h2>עוד באתר</h2>{more_links(m, Y[-1]["year"])}</section>"""
@@ -1163,6 +1165,43 @@ ARTICLES = LT.load_articles(a.articles)
 for _x in ARTICLES: ART_PUB[f'articles/{_x["slug"]}.html'] = _x.get("published", TODAY.isoformat())
 ART_PUB["articles/index.html"] = min(ART_PUB.values()) if ARTICLES else TODAY.isoformat()
 
+# ---------- accessory pages (affiliate product lists; prose written by hand, products picked by sales on AliExpress) ----------
+ACCESSORIES = []
+if a.accessories and os.path.isdir(a.accessories):
+    for _fn in sorted(os.listdir(a.accessories)):
+        if _fn.endswith(".json"): ACCESSORIES.append(json.load(open(os.path.join(a.accessories, _fn), encoding="utf-8")))
+for _x in ACCESSORIES: ART_PUB[f'accessories/{_x["slug"]}.html'] = _x.get("published", TODAY.isoformat())
+ACC_BY_MODEL = {s: x for x in ACCESSORIES for s in x.get("models", [])}
+ACC_JS = """<script>document.querySelectorAll('a.aff').forEach(l=>l.addEventListener('click',()=>{(window.dataLayer=window.dataLayer||[]).push({event:'affiliate_click',store:'aliexpress',product:l.dataset.product,page_path:location.pathname})}));</script>"""
+
+def ali_url(p):                                # "link" = the affiliate link made in AliExpress Portals; plain product page until then
+    return p.get("link") or f"https://he.aliexpress.com/item/{p['id']}.html"
+
+def accessory_page(x):
+    url = f'accessories/{x["slug"]}.html'
+    cards = "".join(
+        f'<div class="pick"><b>{e(p["name"])}</b><span>מתאים ל: {e(p["fits"])}</span><p>{e(p["why"])}</p>'
+        f'<span>נמכרו מעל {e(p["sold"])} יחידות</span>'
+        f'<a class="aff" data-product="{e(p["id"])}" href="{ali_url(p)}" rel="sponsored nofollow noopener" target="_blank">לצפייה במחיר באלי אקספרס</a></div>'
+        for p in x["products"])
+    models = "".join(f'<a href="../{s}/index.html">{e(name(BY_SLUG[s]))} יד 2: איזו שנה הכי כדאי</a>' for s in x.get("models", []) if s in BY_SLUG)
+    ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "דף הבית", "item": f"{SITE}/index.html"},
+        {"@type": "ListItem", "position": 2, "name": x["crumb"], "item": f"{SITE}/{url}"}]},
+        {"@context": "https://schema.org", "@type": "ItemList", "name": x["h1"], "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": p["name"]} for i, p in enumerate(x["products"], 1)]}]
+    body = (f'<div><div class="crumbs"><a href="../index.html">דף הבית</a> › {e(x["crumb"])}</div><h1>{e(x["h1"])}</h1><p class="lede">{e(x["lede"])}</p>'
+            f'<p class="note">גילוי נאות: חלק מהקישורים בעמוד הם קישורי שותפים. אם קונים דרכם, תיק רכב מקבל עמלה קטנה מאלי אקספרס, בלי תוספת למחיר שלכם.</p></div>'
+            f'<section class="card"><h2>האביזרים</h2><div class="picks">{cards}</div><p class="note">{e(x["note"])} המחירים משתנים, ולכן לא מופיעים כאן.</p></section>'
+            + (f'<section class="card"><h2>שוקלים טסלה יד 2?</h2><div class="related">{models}</div></section>' if models else "")
+            + ACC_JS)
+    return url, page(f'{x["title"]} | {a.site_name}', x["desc"], url, body, 1, ld)
+
+def accessory_box(m):
+    x = ACC_BY_MODEL.get(m["slug"])
+    if not x: return ""
+    return f'<section class="card"><h2>{e(x["crumb"])}</h2><p>צלון לגג, שטיחונים מותאמים, מגן מסך ועוד: האביזרים שבעלי {e(name(m))} קונים הכי הרבה, ולמה.</p><div class="related"><a href="../accessories/{x["slug"]}.html">לרשימת האביזרים</a></div></section>'
+
 def article_page(x):
     url = f'articles/{x["slug"]}.html'
     tables = {p["id"]: LT.table_html(LT.pick_rows(MODELS, BASE, p), p.get("cols", ["off", "owners", "lease", "l100", "price"]), e) for p in x.get("picks", [])}
@@ -1195,6 +1234,7 @@ for m in MODELS:
     out += [model_year_page(m, p, m["years"]) for p in m["years"]]
 out += EXTRA
 if ARTICLES: out += [article_page(x) for x in ARTICLES] + [articles_index()]
+out += [accessory_page(x) for x in ACCESSORIES]
 out += [brand_page(bs) for bs in BRANDS] + [year_page(y) for y in YEARS] + [segment_page(sg) for sg in SEGS] + [segment_year_page(sg, y) for sg, y in SEG_YEARS] + [ranking_page(rk) for rk in RANKINGS]
 LASTMOD = {}
 def _norm(doc, iso, he):                       # blank out only the "updated" date, never datePublished

@@ -15,6 +15,7 @@
 ## להוסיף תוכן
 - דגם חדש: שורה ב-`FAMILIES` בראש `scripts/aggregate.py`.
 - מאמר לונג טייל: קובץ JSON ב-`articles/` (הפורמט של `scripts/longtail.py`).
+- עמוד אביזרים (קישורי שותפים): קובץ JSON ב-`accessories/` (ראו `tesla.json`). שדה `link` במוצר = קישור השותפים מ-AliExpress Portals; בלעדיו הקישור הוא לעמוד המוצר הרגיל. בעמוד הדגם (models) מופיע בלוק שמפנה לעמוד. להוסיף את העמוד ל-`indexable.txt`.
 - תמונה: הקובץ ב-`img/` בשורש הריפו ורשומה ב-`images.json`.
 
 ## בנייה מקומית
