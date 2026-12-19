@@ -1,6 +1,6 @@
 """Build static model+year pages from the aggregate JSON made by aggregate.py.
 
-Usage: build_site.py AGG_JSON OUT_DIR [--site-url https://example.co.il] [--lead-endpoint URL]
+Usage: build_site.py AGG_JSON OUT_DIR [--site-url https://example.co.il] [--lead-endpoint off]
 Pages: index.html, <slug>/index.html (model hub), <slug>/<year>.html, sitemap.xml, robots.txt, style.css
 """
 from urllib.parse import quote
@@ -11,7 +11,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("agg"); ap.add_argument("out")
 ap.add_argument("--site-url", default="https://example.co.il")
 ap.add_argument("--site-name", default="תיק רכב")
-ap.add_argument("--lead-endpoint", default="")
+ap.add_argument("--lead-endpoint", default="", help="lead forms post to Web3Forms; pass 'off' for a preview build that sends nothing")
 ap.add_argument("--chat-endpoint", default="", help="POST URL of the model Q&A chat; no chat box when empty")
 ap.add_argument("--contact-email", default="", help="contact address shown on the privacy page")
 ap.add_argument("--gtm-id", default="", help="Google Tag Manager container id, e.g. GTM-XXXXXXX")
@@ -239,17 +239,21 @@ def add_icons(html):
 SEARCH_SVG = _svg(["M19 11a8 8 0 1 1-16 0a8 8 0 1 1 16 0", "m21 21-4.3-4.3"])
 FAVICON = "data:image/svg+xml," + quote('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#f5c518"/><path d="M6 21v-5l3-7h14l3 7v5zM6 16h20M10 21v3M22 21v3" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>')
 
+WEB3FORMS_KEY = "4787cd2e-e46f-48c2-aabe-cf38d67b1ad3"  # public by design (Web3Forms), delivers to moran's Gmail; same key as 510kdb
 LEAD_JS = """<script>
-const LEAD_ENDPOINT=%s;
+const W3F=%s;
 document.querySelectorAll('form[data-lead]').forEach(f=>f.addEventListener('submit',async ev=>{ev.preventDefault();
  const data=Object.fromEntries(new FormData(f));data.page=location.pathname;const btn=f.querySelector('button');
- if(!LEAD_ENDPOINT){f.outerHTML='<div class="done">תצוגה מקדימה: הטופס עוד לא מחובר, שום דבר לא נשלח.</div>';return}
+ if(!W3F){f.outerHTML='<div class="done">תצוגה מקדימה: הטופס עוד לא מחובר, שום דבר לא נשלח.</div>';return}
+ const done=()=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',lead_type:data.type||'',car:data.car||'',page_path:location.pathname});
+  f.outerHTML='<div class="done">תודה! הפרטים התקבלו ונחזור אליך בהקדם.</div>'};
+ if(data.company_fax){done();return}
  btn.disabled=true;let ok=false,msg='משהו השתבש. אפשר לנסות שוב.';
- try{const r=await fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json();ok=!!j.ok;if(j.error)msg=j.error}catch(e){}
+ const body=Object.assign({},data,{access_key:W3F,subject:'תיק רכב ליד: '+({insurance:'ביטוח',finance:'מימון'}[data.type]||data.type||'')+(data.car?' - '+data.car:''),from_name:'tikrehev.co.il',botcheck:''});delete body.company_fax;
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});const j=await r.json();ok=!!j.success;if(!ok&&j.message)msg=j.message}catch(e){}
  if(!ok){btn.disabled=false;let er=f.querySelector('.err');if(!er){er=document.createElement('p');er.className='err';f.appendChild(er)}er.textContent=msg;return}
- window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',lead_type:data.type||'',car:data.car||'',page_path:location.pathname});
- f.outerHTML='<div class="done">תודה! הפרטים התקבלו ונחזור אליך בהקדם.</div>'}));
-</script>""" % json.dumps(a.lead_endpoint)
+ done()}));
+</script>""" % json.dumps(WEB3FORMS_KEY if a.lead_endpoint != "off" else "")
 
 GA_TAG = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={a.ga_id}"></script>'
           f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{a.ga_id}');</script>") if a.ga_id else ""
