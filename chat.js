@@ -1,4 +1,4 @@
-(()=>{const EP="",LEAD="https://check.growthwithmoran.com/api/car-lead",box=document.querySelector('[data-chat]');if(!box)return;
+(()=>{const EP="",LEAD="",box=document.querySelector('[data-chat]');if(!box)return;
 const log=box.querySelector('.log'),form=box.querySelector('form.ask'),inp=form.querySelector('input'),btn=form.querySelector('button'),H=[];let answers=0,busy=0,offered=0;
 const dl=o=>(window.dataLayer=window.dataLayer||[]).push(o);
 function add(cls,text){const d=document.createElement('div');d.className='m '+cls;
