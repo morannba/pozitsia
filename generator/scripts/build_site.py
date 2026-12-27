@@ -28,6 +28,7 @@ BASE = {int(k): v for k, v in D["baseline"].items()}
 MODELS = D["models"]
 BY_SLUG_ALL = {m["slug"]: m for m in MODELS}
 TODAY = datetime.date.today()
+NEW = json.load(open(a.new_cars, encoding="utf-8")) if a.new_cars else None    # new-car pages (newcars.py)
 IMAGES = json.load(open(a.images, encoding="utf-8")) if a.images and os.path.exists(a.images) else {}
 
 def figure(m, cls="hero", y=None):
@@ -892,6 +893,7 @@ def home_page():
     cards = "".join(f'<a href="{m["slug"]}/index.html"><b>{e(name(m))}</b><span>{m["years"][0]["year"]} עד {m["years"][-1]["year"]} · {fmt(sum(p["cars"] for p in m["years"]))} על הכביש</span></a>' for m in MODELS)
     body = f"""<div class="hero"><h1>כדאי לקנות? נתונים אמיתיים על רכבים משומשים</h1><p class="lede">לכל דגם ושנה: כמה ירדו מהכביש, קילומטראז' בטסט, כמה ידיים, ריקולים ומחיר כשהיה חדש. הכל מנתוני משרד התחבורה.</p>{search_box("", "search big", "איזה רכב מעניין אותך? למשל קורולה 2018")}<p class="hint">דוגמאות: <a href="mazda-3/index.html">מאזדה 3 יד 2</a> · <a href="toyota-corolla/2018.html">טויוטה קורולה 2018</a> · <a href="kia-picanto/index.html">קיה פיקנטו יד 2</a></p></div>
 <section class="card"><h2>מדריכים</h2><div class="related"><a href="compare/index.html">השוואות בין דגמים</a><a href="guides/buying-checklist.html">מה לבדוק לפני קניית רכב יד 2</a><a href="guides/ex-lease.html">רכב שהגיע מליסינג: כדאי לקנות?</a><a href="guides/recalls.html">ריקול לרכב: איך בודקים</a>{"".join(f'<a href="articles/{x["slug"]}.html">{e(x["h1"])}</a>' for x in ARTICLES)}{'<a href="articles/index.html">כל המאמרים</a>' if ARTICLES else ""}</div></section>
+{'<section class="card"><h2>רכב חדש</h2><div class="related"><a href="new/index.html">מחירון רכב חדש</a><a href="new/best-sellers.html">הרכבים הנמכרים ביותר</a></div></section>' if NEW else ""}
 <section class="card"><h2>דירוגים</h2><div class="related">{"".join(f'<a href="rankings/{r[0]}.html">{e(r[1])}</a>' for r in RANKINGS)}</div></section>
 <section class="card"><h2>לפי יצרן</h2><div class="related">{"".join(f'<a href="brands/{bs}.html">{e(b["he"])}</a>' for bs, b in BRANDS.items())}</div></section>
 <section class="card"><h2>לפי שנת ייצור</h2><div class="related">{"".join(f'<a href="years/{y}.html">{y}</a>' for y in YEARS)}</div></section>
@@ -1200,7 +1202,6 @@ out += EXTRA
 if ARTICLES: out += [article_page(x) for x in ARTICLES] + [articles_index()]
 out += [brand_page(bs) for bs in BRANDS] + [year_page(y) for y in YEARS] + [segment_page(sg) for sg in SEGS] + [segment_year_page(sg, y) for sg, y in SEG_YEARS] + [ranking_page(rk) for rk in RANKINGS]
 # ---------- new cars (importer price lists + monthly deliveries), built only with --new-cars ----------
-NEW = json.load(open(a.new_cars, encoding="utf-8")) if a.new_cars else None
 TECH_HE = {"ev": "חשמלי", "phev": "פלאג-אין", "hybrid": "היברידי", "petrol": "בנזין", "diesel": "דיזל", "other": "אחר"}
 MONTH_HE = ["ינו", "פבר", "מרץ", "אפר", "מאי", "יוני", "יולי", "אוג", "ספט", "אוק", "נוב", "דצמ"]
 def mlabel(ym, full=False):
