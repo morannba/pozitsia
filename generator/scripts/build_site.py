@@ -20,6 +20,7 @@ ap.add_argument("--articles", default="", help="dir of long-tail article JSON fi
 ap.add_argument("--images", default="", help="images.json: {slug: {file, credit, license, source}}; files copied under img/")
 ap.add_argument("--indexable", default="", help="file with the URLs open to Google, one per line; every other page gets noindex and stays out of the sitemap (gradual waves)")
 ap.add_argument("--no-segment-years", action="store_true", help="skip segment x year pages (staged rollout)")
+ap.add_argument("--new-images", default="", help="new_images.json: current-generation photos for new/ pages (files under img/)")
 ap.add_argument("--new-cars", default="", help="new_cars.json from newcars.py: adds new/ pages (price lists + deliveries)")
 ap.add_argument("--prev", default="", help="currently published site dir: keeps datePublished, keeps old pages' date when nothing but the date changed, keeps old comparison pairs")
 a = ap.parse_args()
@@ -1217,6 +1218,14 @@ def month_bars(series, hi_year=None):
     cols = "".join(f'<div class="mb{" cur" if hi_year and ym // 100 == hi_year else ""}" title="{mlabel(ym, True)}: {fmt(v)}"><i style="height:{v / mx * 100:.0f}%"></i><span>{MONTH_HE[ym % 100 - 1] if ym % 100 in (1, 4, 7, 10) else ""}</span></div>' for ym, v in series)
     return f'<div class="mbars" role="img" aria-label="מסירות לפי חודש">{cols}</div>'
 
+NEW_IMAGES = json.load(open(a.new_images, encoding="utf-8")) if a.new_images and os.path.exists(a.new_images) else {}
+def new_figure(nm):
+    """Photo of the CURRENT generation only (new_images.json). Used-car photos may show an older generation, so they are never reused here."""
+    im = NEW_IMAGES.get(nm["slug"])
+    if not im: return ""
+    return (f'<figure class="hero"><img src="../img/{e(im["file"])}" alt="{e(name(nm))} {nm["year"]}" width="1200" height="675" loading="eager" decoding="async">'
+            f'<figcaption>{e(name(nm))}, הדור הנוכחי. צילום: {e(im["credit"])}, <a href="{e(im["source"])}" rel="nofollow noopener">{e(im["license"])}</a> (Wikimedia Commons)</figcaption></figure>')
+
 def new_lead_box(n, y):
     return f"""<section class="lead"><h2>רוצים הצעת מחיר ל{e(n)} חדשה?</h2><p>קנייה, מימון או ליסינג פרטי. משאירים פרטים ומקבלים הצעה. בלי התחייבות.</p>
 <form data-lead><input type="hidden" name="type" value="newcar"><input type="hidden" name="car" value="{e(n)} {y}">
@@ -1278,7 +1287,7 @@ def new_model_page(nm):
     body = f"""<nav class="crumbs"><a href="../index.html">תיק רכב</a> › <a href="index.html">רכב חדש</a> › {e(n)}</nav>
 <h1>{e(n)} חדשה {y}: מחיר, גרסאות ומכירות</h1>
 <p class="lede">כל הגרסאות של {e(n)} במחירון היבואנים, כמה נמסרו בכל חודש ואיך היא עומדת מול המתחרות. נתוני משרד התחבורה, מסירות עד {last}.</p>
-{figure(used, y=y) if used else ""}<div class="chips">{chips}</div>
+{new_figure(nm)}<div class="chips">{chips}</div>
 <p class="bottomline"><b>בשורה התחתונה:</b> {" ".join(bl)}</p>
 <section class="card"><h2>מחירון {e(n)} {y}</h2><p class="note">מחיר מחירון של היבואן הרשמי ({e(nm['main_importer'] or '')}), כולל מע"מ. המחיר בפועל בסוכנות יכול להיות נמוך יותר בהנחה או במבצע. אבזור בטיחותי: ציון משרד התחבורה מ-0 עד 8. קבוצת זיהום: 1 (נקי) עד 15.</p>
 <div class="tablewrap"><table>{thead}<tbody>{"".join(trow(t) for t in main) or "".join(trow(t) for t in nm["trims"])}</tbody></table></div></section>
