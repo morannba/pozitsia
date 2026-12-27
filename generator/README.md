@@ -25,3 +25,9 @@ python3 scripts/build_site.py /tmp/model_years.json /tmp/out --site-url https://
   --contact-email morannba@gmail.com \
   --articles articles --images images.json --prev ..
 ```
+
+## רכב חדש (`new/`)
+`scripts/newcars.py DATA /tmp/new_cars.json` מחבר שלושה מאגרים של משרד התחבורה: מחירוני יבואנים (39f455bf), קטלוג דגמים (142afde2) ומסירות רכב חדש לפי חודש (602ac32d). `build_site.py --new-cars /tmp/new_cars.json` בונה עמוד לכל דגם שנמסרו ממנו 300+ רכבים בשנה האחרונה (`new/<slug>.html`), מחירון (`new/index.html`) והנמכרים ביותר (`new/best-sellers.html`).
+- דגמים: `FAMILIES` (משותף ליד 2) ועוד `NEW_FAMILIES` ב-`scripts/families.py` לדגמים שעוד אין מהם מספיק יד 2 (רובם סיניים).
+- "יבואן רשמי" = היבואן עם הכי הרבה שורות מחירון למותג ב-3 השנים האחרונות. השאר מוצגים כיבואנים נוספים.
+- העמודים noindex עד שנכנסים ל-`indexable.txt` בגלים, כמו כל השאר.

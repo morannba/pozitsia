@@ -39,13 +39,16 @@ jobs:
           python $S/fetch_dataset.py 39f455bf-6db0-4926-859d-017f34eacbcb DATA/prices.jsonl.gz
           python $S/fetch_dataset.py 142afde2-6228-49f9-8a29-9b6c3a0cbe40 DATA/catalog.jsonl.gz
           python $S/fetch_dataset.py 36bf1404-0be4-49d2-82dc-2f1ead4a8b93 DATA/open_recalls.jsonl.gz
+          python $S/fetch_dataset.py 602ac32d-19c0-4b41-88e0-e3ce8a7e80b7 DATA/deliveries.jsonl.gz   # new cars on the road per month (new-car pages)
           ln -sf catalog.jsonl.gz DATA/catalog_full.jsonl.gz
           for p in $P1 $P2 $P3; do wait $p || { tail -n 20 DATA/log_*.txt; exit 1; }; done
           tail -qn 1 DATA/log_*.txt
           ls -la DATA
 
       - name: Aggregate
-        run: python generator/scripts/aggregate.py DATA /tmp/model_years.json
+        run: |
+          python generator/scripts/aggregate.py DATA /tmp/model_years.json
+          python generator/scripts/newcars.py DATA /tmp/new_cars.json
 
       - name: Sanity check (never publish a broken or partial dataset)
         run: |
@@ -64,7 +67,7 @@ jobs:
           python generator/scripts/build_site.py /tmp/model_years.json /tmp/out \
             --site-url https://tikrehev.co.il --gtm-id GTM-PWDW29TH --contact-email morannba@gmail.com \
             --articles generator/articles --images generator/images.json --prev . \
-            --indexable generator/indexable.txt \
+            --indexable generator/indexable.txt --new-cars /tmp/new_cars.json \
             --no-segment-years          # stage 1 (2026-12-10): segment x year pages come in stage 2
           cp -a /tmp/out/. ./
 
