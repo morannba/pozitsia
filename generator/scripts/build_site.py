@@ -31,6 +31,7 @@ BY_SLUG_ALL = {m["slug"]: m for m in MODELS}
 TODAY = datetime.date.today()
 NEW = json.load(open(a.new_cars, encoding="utf-8")) if a.new_cars else None    # new-car pages (newcars.py)
 IMAGES = json.load(open(a.images, encoding="utf-8")) if a.images and os.path.exists(a.images) else {}
+NEW_IMAGES = json.load(open(a.new_images, encoding="utf-8")) if a.new_images and os.path.exists(a.new_images) else {}
 
 def figure(m, cls="hero", y=None):
     """Model photo with license credit, or nothing until images.json has one."""
@@ -180,6 +181,16 @@ th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}th{co
 .tablewrap{overflow-x:auto}
 .mbars{display:flex;align-items:flex-end;gap:3px;height:160px;padding-top:8px}.mb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}.mb i{display:block;background:var(--line);border-radius:3px 3px 0 0;min-height:2px}.mb.cur i{background:var(--bar)}.mb span{position:absolute;bottom:-20px;font-size:11px;color:var(--muted);white-space:nowrap}.mbars{margin-bottom:24px}
 .segtops{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.segtops ol{margin:0;padding-inline-start:20px;line-height:1.8}
+.cats{display:flex;justify-content:center;gap:8px;margin:6px 0 4px;flex-wrap:wrap}.cats a{background:var(--plate);color:var(--plate-ink);font-weight:700;border-radius:999px;padding:6px 18px;text-decoration:none}
+.cars-sec{margin-block:18px}.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.sec-h h2{margin:0 0 10px}.sec-h a{font-size:15px;white-space:nowrap}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.car{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.car img,.car .ph{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.car .ph{display:grid;place-items:center;font-style:normal;font-family:var(--f-display);font-size:22px;color:var(--muted);background:linear-gradient(135deg,#eceae2,#dcd9ce)}
+.car b{font-family:var(--f-display);font-size:16px;padding:8px 10px 0}.car span{color:var(--muted);font-size:13px;padding:2px 10px 10px}
+.car:hover{border-color:var(--icon)}
+.soon{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:16px;display:grid;gap:4px}.soon b{font-family:var(--f-display);font-size:18px}.soon span{color:var(--muted)}
+@media (max-width:520px){.cars{grid-template-columns:repeat(2,1fr);gap:8px}.car b{font-size:15px}.car span{font-size:12px}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .grid a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;text-decoration:none;color:var(--ink)}
 .grid a b{font-family:var(--f-display);font-size:18px;display:block}.grid a span{color:var(--muted);font-size:14px}
@@ -890,16 +901,47 @@ def segment_page(sg):
 <section class="card"><h2>קטגוריות נוספות</h2><div class="related">{"".join(f'<a href="{s2}.html">רכבים {SEG_HE[s2]}</a>' for s2 in SEGS if s2 != sg)}</div></section>"""
     return url, page(f"רכבים {SEG_HE[sg]} יד שנייה: השוואת אמינות וקילומטראז' | {a.site_name}", f"השוואה בין רכבים {SEG_HE[sg]} משומשים לפי נתוני משרד התחבורה.", url, body, 1)
 
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+def thumb(im):
+    """Small 480x270 home-page photo (make_thumbs.py), or the full photo if no thumbnail was made yet."""
+    return f"img/thumb/{im['file']}" if os.path.exists(os.path.join(ROOT, "img", "thumb", im["file"])) else f"img/{im['file']}"
+def car_card(href, im, alt, title, meta, eager=False):
+    pic = (f'<img src="{e(thumb(im))}" alt="{e(alt)}" title="צילום: {e(im["credit"])}, {e(im["license"])}" width="480" height="270" loading="{"eager" if eager else "lazy"}" decoding="async">'
+           if im else f'<i class="ph" aria-hidden="true">{e(title.split()[0])}</i>')
+    return f'<a class="car" href="{href}">{pic}<b>{e(title)}</b><span>{meta}</span></a>'
+def home_cars():
+    """Photo grid under the search box: used models, new models, receivership (placeholder until a source is approved)."""
+    used = sorted((m for m in MODELS if m["slug"] in IMAGES), key=lambda m: -sum(p["cars"] for p in m["years"]))
+    uc = "".join(car_card(f'{m["slug"]}/index.html', IMAGES[m["slug"]], f"{name(m)} יד 2", name(m),
+                          f'{m["years"][0]["year"]} עד {m["years"][-1]["year"]} · {fmt(sum(p["cars"] for p in m["years"]))} על הכביש', i < 4)
+                 for i, m in enumerate(used))
+    rest = len(MODELS) - len(used)
+    html_ = f"""<nav class="cats" aria-label="קטגוריות"><a href="#used">יד 2</a>{'<a href="#new">רכב חדש</a>' if NEW else ""}<a href="#kones">כונס נכסים</a></nav>
+<section class="cars-sec" id="used"><div class="sec-h"><h2>רכבים יד 2: נתונים לכל דגם</h2><a href="#all">כל {len(MODELS)} הדגמים</a></div>
+<div class="cars">{uc}</div>{f'<p class="note"><a href="#all">ועוד {rest} דגמים ברשימה המלאה</a></p>' if rest > 0 else ""}</section>"""
+    if NEW:
+        top = sorted(NEW["models"], key=lambda o: -o["sales_12m"])[:24]
+        nc = "".join(car_card(f'new/{o["slug"]}.html', NEW_IMAGES.get(o["slug"]), f'{name(o)} {o["year"]} חדשה', name(o),
+                              f'חדש {o["year"]}' + (f' · מחירון מ-₪{fmt(o["main_from"] or o["price_from"])}' if (o["main_from"] or o["price_from"]) else ""))
+                     for o in top)
+        html_ += f"""<section class="cars-sec" id="new"><div class="sec-h"><h2>רכב חדש: מחירון ומכירות</h2><a href="new/index.html">כל {len(NEW["models"])} הדגמים</a></div>
+<div class="cars">{nc}</div><p class="note"><a href="new/best-sellers.html">הרכבים החדשים הנמכרים ביותר</a></p></section>"""
+    html_ += """<section class="cars-sec" id="kones"><div class="sec-h"><h2>רכבים מכונס נכסים</h2></div>
+<div class="soon"><b>בקרוב</b><span>רכבים שנמכרים בהליכי כינוס ומכרזים, עם נתוני הדגם והשנה מכל רכב.</span></div></section>
+<p class="note">צילומי הדגמים מ-Wikimedia Commons ברישיונות Creative Commons, להמחשה בלבד. קרדיט מלא בעמוד של כל דגם.</p>"""
+    return html_
+
 def home_page():
     cards = "".join(f'<a href="{m["slug"]}/index.html"><b>{e(name(m))}</b><span>{m["years"][0]["year"]} עד {m["years"][-1]["year"]} · {fmt(sum(p["cars"] for p in m["years"]))} על הכביש</span></a>' for m in MODELS)
     body = f"""<div class="hero"><h1>כדאי לקנות? נתונים אמיתיים על רכבים משומשים</h1><p class="lede">לכל דגם ושנה: כמה ירדו מהכביש, קילומטראז' בטסט, כמה ידיים, ריקולים ומחיר כשהיה חדש. הכל מנתוני משרד התחבורה.</p>{search_box("", "search big", "איזה רכב מעניין אותך? למשל קורולה 2018")}<p class="hint">דוגמאות: <a href="mazda-3/index.html">מאזדה 3 יד 2</a> · <a href="toyota-corolla/2018.html">טויוטה קורולה 2018</a> · <a href="kia-picanto/index.html">קיה פיקנטו יד 2</a></p></div>
+{home_cars()}
 <section class="card"><h2>מדריכים</h2><div class="related"><a href="compare/index.html">השוואות בין דגמים</a><a href="guides/buying-checklist.html">מה לבדוק לפני קניית רכב יד 2</a><a href="guides/ex-lease.html">רכב שהגיע מליסינג: כדאי לקנות?</a><a href="guides/recalls.html">ריקול לרכב: איך בודקים</a>{"".join(f'<a href="articles/{x["slug"]}.html">{e(x["h1"])}</a>' for x in ARTICLES)}{'<a href="articles/index.html">כל המאמרים</a>' if ARTICLES else ""}</div></section>
 {'<section class="card"><h2>רכב חדש</h2><div class="related"><a href="new/index.html">מחירון רכב חדש</a><a href="new/best-sellers.html">הרכבים הנמכרים ביותר</a></div></section>' if NEW else ""}
 <section class="card"><h2>דירוגים</h2><div class="related">{"".join(f'<a href="rankings/{r[0]}.html">{e(r[1])}</a>' for r in RANKINGS)}</div></section>
 <section class="card"><h2>לפי יצרן</h2><div class="related">{"".join(f'<a href="brands/{bs}.html">{e(b["he"])}</a>' for bs, b in BRANDS.items())}</div></section>
 <section class="card"><h2>לפי שנת ייצור</h2><div class="related">{"".join(f'<a href="years/{y}.html">{y}</a>' for y in YEARS)}</div></section>
 <section class="card"><h2>לפי סוג רכב</h2><div class="related">{"".join(f'<a href="segments/{sg}.html">רכבים {SEG_HE[sg]}</a>' for sg in SEGS)}</div></section>
-<h2>כל הדגמים</h2><div class="grid">{cards}</div>"""
+<h2 id="all">כל הדגמים</h2><div class="grid">{cards}</div>"""
     return "index.html", page(f"{a.site_name}: כדאי לקנות? נתונים על רכבים משומשים", "נתוני אמינות, קילומטראז', ידיים וריקולים לכל דגם ושנה, ממאגרי משרד התחבורה.", "index.html", body, 0)
 
 # ---------- trust pages + guides ----------
@@ -1218,7 +1260,6 @@ def month_bars(series, hi_year=None):
     cols = "".join(f'<div class="mb{" cur" if hi_year and ym // 100 == hi_year else ""}" title="{mlabel(ym, True)}: {fmt(v)}"><i style="height:{v / mx * 100:.0f}%"></i><span>{MONTH_HE[ym % 100 - 1] if ym % 100 in (1, 4, 7, 10) else ""}</span></div>' for ym, v in series)
     return f'<div class="mbars" role="img" aria-label="מסירות לפי חודש">{cols}</div>'
 
-NEW_IMAGES = json.load(open(a.new_images, encoding="utf-8")) if a.new_images and os.path.exists(a.new_images) else {}
 def new_figure(nm):
     """Photo of the CURRENT generation only (new_images.json). Used-car photos may show an older generation, so they are never reused here."""
     im = NEW_IMAGES.get(nm["slug"])
