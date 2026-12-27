@@ -16,6 +16,7 @@ for js in ("images.json", "new_images.json"):
     for im in json.load(open(p, encoding="utf-8")).values():
         src, dst = os.path.join(ROOT, "img", im["file"]), os.path.join(ROOT, "img", "thumb", im["file"])
         if os.path.exists(dst) or not os.path.exists(src): continue
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
         with Image.open(src) as I:
             I = I.convert("RGB")
             w, h = I.size; t = 16 / 9
