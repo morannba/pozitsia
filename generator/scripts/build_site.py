@@ -31,6 +31,7 @@ BY_SLUG_ALL = {m["slug"]: m for m in MODELS}
 TODAY = datetime.date.today()
 NEW = json.load(open(a.new_cars, encoding="utf-8")) if a.new_cars else None    # new-car pages (newcars.py)
 IMAGES = json.load(open(a.images, encoding="utf-8")) if a.images and os.path.exists(a.images) else {}
+NEW_BY_SLUG = {nm["slug"]: nm for nm in NEW["models"]} if NEW else {}
 NEW_IMAGES = json.load(open(a.new_images, encoding="utf-8")) if a.new_images and os.path.exists(a.new_images) else {}
 
 def figure(m, cls="hero", y=None):
@@ -144,6 +145,15 @@ h3{font-size:17px;margin:14px 0 6px}
 .price{display:flex;flex-wrap:wrap;gap:24px;align-items:baseline}
 .price .big{font-family:var(--f-display);font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
 .note{font-size:14px;color:var(--muted)}
+.pricebar{background:var(--surface);border:2px solid var(--plate);border-radius:12px;padding:14px 16px;margin:12px 0;display:grid;gap:10px;max-width:75ch}
+.pricebar .row{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end}
+.pricebar .p{display:grid;gap:2px}.pricebar .p span{font-size:14px;color:var(--muted)}
+.pricebar .p b{font-family:var(--f-display);font-size:30px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pricebar .p a{font-size:14px}.pricebar .note{margin:0}
+.pricebar .yp{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.pricebar .yp a{flex:0 0 auto;display:grid;text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--ink);font-size:14px}
+.pricebar .yp a b{font-variant-numeric:tabular-nums}.pricebar .yp a span{color:var(--muted);font-size:13px}
+@media (max-width:600px){.pricebar .p b{font-size:26px}}
 .lead{background:var(--accent-soft);color:var(--ink);border:2px solid var(--plate);border-radius:10px;padding:22px;display:grid;gap:14px}
 .lead h2{color:var(--ink);margin:0}.lead p{margin:0;color:var(--muted)}
 .lead form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -592,6 +602,28 @@ def car_ld(m, p, url):
     if p.get("km_median"): d["mileageFromOdometer"] = {"@type": "QuantitativeValue", "value": p["km_median"], "unitCode": "KMT", "description": "חציון בטסט האחרון"}
     return d
 
+def shek_range(lo, hi): return f"{fmt(lo)} ₪" if not hi or hi == lo else f"{fmt(lo)} עד {fmt(hi)} ₪"
+def new_today(m, root="../"):
+    """price block of the same model bought new today, when it has a new/ page"""
+    nm = NEW_BY_SLUG.get(m["slug"])
+    if not nm: return ""
+    pf = nm["main_from"] or nm["price_from"]
+    return (f'<div class="p"><span>{e(name(m))} חדשה היום</span><b>מ-{fmt(pf)} ₪</b>'
+            f'<a href="{root}new/{nm["slug"]}.html">כל הגרסאות והמחירים</a></div>') if pf else ""
+USED_PRICE_NOTE = "מחיר יד 2 אין במאגרים הציבוריים. הוא תלוי בקילומטראז', במספר הידיים ובמצב, ובדרך כלל נמוך בהרבה ממחיר החדש."
+def price_bar_year(m, p):
+    y = p["year"]; nt = new_today(m)
+    old = (f'<div class="p"><span>מחיר כשהיה חדש ({y})</span><b>{shek_range(*p["price_new"])}</b></div>') if p["price_new"] else ""
+    if not (old or nt): return ""
+    return f'<div class="pricebar"><div class="row">{old}{nt}</div><p class="note">{USED_PRICE_NOTE}</p></div>'
+def price_bar_hub(m):
+    Y = [q for q in m["years"] if q.get("price_new")]; nt = new_today(m)
+    if not (Y or nt): return ""
+    chips = "".join(f'<a href="{q["year"]}.html"><span>{q["year"]}</span><b>{fmt(q["price_new"][0])} ₪</b></a>' for q in reversed(Y))
+    return (f'<div class="pricebar">{f"<div class=row>{nt}</div>" if nt else ""}'
+            + (f'<div class="p"><span>מחיר כשהיה חדש, לפי שנתון (הגרסה הזולה)</span></div><div class="yp">{chips}</div>' if chips else "")
+            + f'<p class="note">{USED_PRICE_NOTE}</p></div>')
+
 def model_year_page(m, p, all_pages):
     n, y, b = name(m), p["year"], BASE[p["year"]]
     url = f"{m['slug']}/{y}.html"
@@ -653,13 +685,6 @@ def model_year_page(m, p, all_pages):
              ("משקל כולל", f"{fmt(s.get('mishkal_kolel'))} ק\"ג" if s.get("mishkal_kolel") else "–"),
              ("פליטת CO₂", f"{fmt(s.get('kamut_CO2'))} גרם/ק\"מ" if s.get("kamut_CO2") else "–")]
     spec_html = "".join(f"<div><dt>{e(k)}</dt><dd>{e(str(v))}</dd></div>" for k, v in specs)
-    price_html = ""
-    if p["price_new"]:
-        lo, hi = p["price_new"]
-        price_html = f"""<section class="card"><h2>מחיר מחירון כשהיה חדש ({y})</h2><div class="price">
-<div><div class="big">₪{fmt(lo)}</div><div class="note">הגרסה הזולה במחירון היבואן</div></div>
-{f'<div><div class="big">₪{fmt(hi)}</div><div class="note">הגרסה היקרה</div></div>' if hi != lo else ''}</div>
-<p class="note">זה מחיר רכב חדש לפי מחירון היבואן. מחיר רכב משומש לא מתפרסם במאגרים הציבוריים.</p></section>"""
     rec_html = "".join(
         f'<div class="recall"><h3>{e(r["desc"][:160] or r["type"] or "ריקול")}</h3><p>{e(r["type"] or "")}'
         f'{" · הודעה מ-" + str(r["year"]) if r["year"] else ""}{" · " + FIX_HE.get(r["fix"], r["fix"]) if r["fix"] else ""}'
@@ -693,6 +718,7 @@ def model_year_page(m, p, all_pages):
     ]
     body = f"""<div><div class="crumbs"><a href="../index.html">דף הבית</a> › <a href="../brands/{m['brand_slug']}.html">{e(m['brand'])}</a> › <a href="index.html">{e(n)}</a> › {y}</div>
 <h1>{e(n)} {y}: כדאי לקנות?</h1>
+{price_bar_year(m, p)}
 {bottom_line_box(bottom_line_year(m, p))}
 <p class="lede">סיכום מנתוני משרד התחבורה על {fmt(p['cars'])} רכבי {e(n)} משנת {y} שעדיין על הכביש: אמינות, קילומטראז', ידיים, ריקולים ומחיר כשהיה חדש.</p>
 <div class="chips">{chips}</div></div>
@@ -710,7 +736,6 @@ def model_year_page(m, p, all_pages):
 {km_html}
 <section class="card"><h2>מפרט טכני</h2><dl class="specs">{spec_html}</dl><p class="note">לפי קטלוג הדגמים של משרד התחבורה, לגרסה הנפוצה ביותר. טווח מוצג כשיש כמה גרסאות.</p></section>
 {fuel_safety_html(n, y, p.get("trim_specs") or [])}
-{price_html}
 <section class="card"><h2>ריקולים</h2>{rec_html}{f'<p class="note">ועוד {more} קריאות.</p>' if more > 0 else ''}
 <p class="note">לפני קנייה כדאי לבדוק לפי מספר הרכב אם נשאר ריקול פתוח.</p></section>
 <section class="card"><h2>איך נראות {e(n)} {y} על הכביש</h2><div class="mix">{mix}</div></section>
@@ -796,6 +821,7 @@ def hub_page(m):
             {"@type": "ListItem", "position": 3, "name": f"{n} יד 2", "item": f"{SITE}/{url}"}]}]
     body = f"""<div><div class="crumbs"><a href="../index.html">דף הבית</a> › <a href="../brands/{m['brand_slug']}.html">{e(m['brand'])}</a> › {e(n)} יד 2</div>
 <h1>{e(n)} יד 2: איזו שנה הכי כדאי לקנות?</h1>
+{price_bar_hub(m)}
 {bottom_line_box(bottom_line_hub(m))}
 <p class="lede">השוואה בין השנתונים של {e(n)} לפי נתוני משרד התחבורה: כמה שרדו על הכביש, קילומטראז', ידיים, ליסינג וריקולים. כל שנתון מושווה לממוצע של כל הרכבים מאותה שנה, כדי שרכב חדש לא ייראה טוב רק בגלל הגיל.</p></div>
 {play_widget(m)}
@@ -1290,7 +1316,7 @@ def new_model_page(nm):
     title = f"{n} חדשה {y}: מחיר, כל הגרסאות ומכירות בישראל"
     desc = (f"מחירון {n} {y}: מ-{fmt(p_from)} עד {fmt(p_to)} ₪ אצל היבואן, {len(nm['trims'])} גרסאות. "
             f"{fmt(nm['sales_12m'])} נמסרו ב-12 החודשים האחרונים. נתוני משרד התחבורה, מתעדכן.")
-    chips = (f'<span class="chip">מחיר מ-<b>{nshek(p_from)}</b></span><span class="chip"><b>{len(nm["trims"])}</b> גרסאות</span>'
+    chips = (f'<span class="chip"><b>{len(nm["trims"])}</b> גרסאות</span>'
              f'<span class="chip"><b>{fmt(nm["sales_12m"])}</b> נמסרו ב-12 חודשים</span><span class="chip">מקום <b>{nm["rank"]}</b> במכירות</span>'
              + "".join(f'<span class="chip">{TECH_HE[t]}</span>' for t in nm["techs"]))
     bl = [f"הגרסה הזולה של היבואן ({e(nm['main_importer'] or '')}) עולה <b>{nshek(p_from)}</b>, והיקרה <b>{nshek(p_to)}</b>."]
@@ -1325,10 +1351,15 @@ def new_model_page(nm):
                      f'מחיר המחירון שלהם כשהיו חדשים, כמה מהם על הכביש היום ומה הקילומטראז\' בטסט:</p>'
                      f'<div class="tablewrap"><table><thead><tr><th>שנתון</th><th>מחיר כשהייתה חדשה</th><th>על הכביש</th><th>ק"מ חציוני</th><th>הגיעו מליסינג/השכרה</th></tr></thead><tbody>{rows_u}</tbody></table></div>'
                      f'<p><a href="../{used["slug"]}/index.html">{n} יד 2: איזו שנה הכי כדאי</a></p></section>')
+    cheap_par = cheap_other if cheap_other and p_from and cheap_other["price"] < p_from else None
+    new_price_bar = (f'<div class="pricebar"><div class="row"><div class="p"><span>מחיר מחירון אצל היבואן ({e(nm["main_importer"] or "")})</span><b>{shek_range(p_from, p_to)}</b></div>'
+                     + (f'<div class="p"><span>ביבוא מקביל</span><b>מ-{fmt(cheap_par["price"])} ₪</b></div>' if cheap_par else "")
+                     + '</div><p class="note">כולל מע"מ. בסוכנות אפשר לפעמים לקבל הנחה או מבצע.</p></div>')
     body = f"""<nav class="crumbs"><a href="../index.html">תיק רכב</a> › <a href="index.html">רכב חדש</a> › {e(n)}</nav>
 <h1>{e(n)} חדשה {y}: מחיר, גרסאות ומכירות</h1>
-<p class="lede">כל הגרסאות של {e(n)} במחירון היבואנים, כמה נמסרו בכל חודש ואיך היא עומדת מול המתחרות. נתוני משרד התחבורה, מסירות עד {last}.</p>
+{new_price_bar}
 {new_figure(nm)}<div class="chips">{chips}</div>
+<p class="lede">כל הגרסאות של {e(n)} במחירון היבואנים, כמה נמסרו בכל חודש ואיך היא עומדת מול המתחרות. נתוני משרד התחבורה, מסירות עד {last}.</p>
 <p class="bottomline"><b>בשורה התחתונה:</b> {" ".join(bl)}</p>
 <section class="card"><h2>מחירון {e(n)} {y}</h2><p class="note">מחיר מחירון של היבואן הרשמי ({e(nm['main_importer'] or '')}), כולל מע"מ. המחיר בפועל בסוכנות יכול להיות נמוך יותר בהנחה או במבצע. אבזור בטיחותי: ציון משרד התחבורה מ-0 עד 8. קבוצת זיהום: 1 (נקי) עד 15.</p>
 <div class="tablewrap"><table>{thead}<tbody>{"".join(trow(t) for t in main) or "".join(trow(t) for t in nm["trims"])}</tbody></table></div></section>
