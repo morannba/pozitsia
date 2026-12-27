@@ -20,6 +20,7 @@ ap.add_argument("--articles", default="", help="dir of long-tail article JSON fi
 ap.add_argument("--images", default="", help="images.json: {slug: {file, credit, license, source}}; files copied under img/")
 ap.add_argument("--indexable", default="", help="file with the URLs open to Google, one per line; every other page gets noindex and stays out of the sitemap (gradual waves)")
 ap.add_argument("--no-segment-years", action="store_true", help="skip segment x year pages (staged rollout)")
+ap.add_argument("--new-cars", default="", help="new_cars.json from newcars.py: adds new/ pages (price lists + deliveries)")
 ap.add_argument("--prev", default="", help="currently published site dir: keeps datePublished, keeps old pages' date when nothing but the date changed, keeps old comparison pairs")
 a = ap.parse_args()
 D = json.load(open(a.agg, encoding="utf-8"))
@@ -27,6 +28,7 @@ BASE = {int(k): v for k, v in D["baseline"].items()}
 MODELS = D["models"]
 BY_SLUG_ALL = {m["slug"]: m for m in MODELS}
 TODAY = datetime.date.today()
+NEW = json.load(open(a.new_cars, encoding="utf-8")) if a.new_cars else None    # new-car pages (newcars.py)
 IMAGES = json.load(open(a.images, encoding="utf-8")) if a.images and os.path.exists(a.images) else {}
 
 def figure(m, cls="hero", y=None):
@@ -175,6 +177,8 @@ details{border-bottom:1px solid var(--line);padding-block:10px}summary{cursor:po
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
 th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
 .tablewrap{overflow-x:auto}
+.mbars{display:flex;align-items:flex-end;gap:3px;height:160px;padding-top:8px}.mb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}.mb i{display:block;background:var(--line);border-radius:3px 3px 0 0;min-height:2px}.mb.cur i{background:var(--bar)}.mb span{position:absolute;bottom:-20px;font-size:11px;color:var(--muted);white-space:nowrap}.mbars{margin-bottom:24px}
+.segtops{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.segtops ol{margin:0;padding-inline-start:20px;line-height:1.8}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .grid a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;text-decoration:none;color:var(--ink)}
 .grid a b{font-family:var(--f-display);font-size:18px;display:block}.grid a span{color:var(--muted);font-size:14px}
@@ -249,7 +253,7 @@ document.querySelectorAll('form[data-lead]').forEach(f=>f.addEventListener('subm
   f.outerHTML='<div class="done">תודה! הפרטים התקבלו ונחזור אליך בהקדם.</div>'};
  if(data.company_fax){done();return}
  btn.disabled=true;let ok=false,msg='משהו השתבש. אפשר לנסות שוב.';
- const body=Object.assign({},data,{access_key:W3F,subject:'תיק רכב ליד: '+({insurance:'ביטוח',finance:'מימון'}[data.type]||data.type||'')+(data.car?' - '+data.car:''),from_name:'tikrehev.co.il',botcheck:''});delete body.company_fax;
+ const body=Object.assign({},data,{access_key:W3F,subject:'תיק רכב ליד: '+({insurance:'ביטוח',finance:'מימון',newcar:'רכב חדש'}[data.type]||data.type||'')+(data.car?' - '+data.car:''),from_name:'tikrehev.co.il',botcheck:''});delete body.company_fax;
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});const j=await r.json();ok=!!j.success;if(!ok&&j.message)msg=j.message}catch(e){}
  if(!ok){btn.disabled=false;let er=f.querySelector('.err');if(!er){er=document.createElement('p');er.className='err';f.appendChild(er)}er.textContent=msg;return}
  done()}));
@@ -889,6 +893,7 @@ def home_page():
     cards = "".join(f'<a href="{m["slug"]}/index.html"><b>{e(name(m))}</b><span>{m["years"][0]["year"]} עד {m["years"][-1]["year"]} · {fmt(sum(p["cars"] for p in m["years"]))} על הכביש</span></a>' for m in MODELS)
     body = f"""<div class="hero"><h1>כדאי לקנות? נתונים אמיתיים על רכבים משומשים</h1><p class="lede">לכל דגם ושנה: כמה ירדו מהכביש, קילומטראז' בטסט, כמה ידיים, ריקולים ומחיר כשהיה חדש. הכל מנתוני משרד התחבורה.</p>{search_box("", "search big", "איזה רכב מעניין אותך? למשל קורולה 2018")}<p class="hint">דוגמאות: <a href="mazda-3/index.html">מאזדה 3 יד 2</a> · <a href="toyota-corolla/2018.html">טויוטה קורולה 2018</a> · <a href="kia-picanto/index.html">קיה פיקנטו יד 2</a></p></div>
 <section class="card"><h2>מדריכים</h2><div class="related"><a href="compare/index.html">השוואות בין דגמים</a><a href="guides/buying-checklist.html">מה לבדוק לפני קניית רכב יד 2</a><a href="guides/ex-lease.html">רכב שהגיע מליסינג: כדאי לקנות?</a><a href="guides/recalls.html">ריקול לרכב: איך בודקים</a>{"".join(f'<a href="articles/{x["slug"]}.html">{e(x["h1"])}</a>' for x in ARTICLES)}{'<a href="articles/index.html">כל המאמרים</a>' if ARTICLES else ""}</div></section>
+{'<section class="card"><h2>רכב חדש</h2><div class="related"><a href="new/index.html">מחירון רכב חדש</a><a href="new/best-sellers.html">הרכבים הנמכרים ביותר</a></div></section>' if NEW else ""}
 <section class="card"><h2>דירוגים</h2><div class="related">{"".join(f'<a href="rankings/{r[0]}.html">{e(r[1])}</a>' for r in RANKINGS)}</div></section>
 <section class="card"><h2>לפי יצרן</h2><div class="related">{"".join(f'<a href="brands/{bs}.html">{e(b["he"])}</a>' for bs, b in BRANDS.items())}</div></section>
 <section class="card"><h2>לפי שנת ייצור</h2><div class="related">{"".join(f'<a href="years/{y}.html">{y}</a>' for y in YEARS)}</div></section>
@@ -1196,6 +1201,138 @@ for m in MODELS:
 out += EXTRA
 if ARTICLES: out += [article_page(x) for x in ARTICLES] + [articles_index()]
 out += [brand_page(bs) for bs in BRANDS] + [year_page(y) for y in YEARS] + [segment_page(sg) for sg in SEGS] + [segment_year_page(sg, y) for sg, y in SEG_YEARS] + [ranking_page(rk) for rk in RANKINGS]
+# ---------- new cars (importer price lists + monthly deliveries), built only with --new-cars ----------
+TECH_HE = {"ev": "חשמלי", "phev": "פלאג-אין", "hybrid": "היברידי", "petrol": "בנזין", "diesel": "דיזל", "other": "אחר"}
+MONTH_HE = ["ינו", "פבר", "מרץ", "אפר", "מאי", "יוני", "יולי", "אוג", "ספט", "אוק", "נוב", "דצמ"]
+def mlabel(ym, full=False):
+    y, mo = divmod(ym, 100)
+    return (["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"][mo - 1] + f" {y}") if full else f"{MONTH_HE[mo - 1]} {str(y)[2:]}"
+def pchg(a_, b_): return (a_ - b_) / b_ * 100 if a_ and b_ else None
+def signed(v): return "–" if v is None else (f"+{round(v)}%" if round(v) > 0 else ("ללא שינוי" if round(v) == 0 else f"{round(v)}%"))
+def nshek(v): return f"{fmt(v)} ₪" if v else "–"
+
+def month_bars(series, hi_year=None):
+    """Vertical bars for monthly deliveries. series: [[yyyymm, cars], ...]"""
+    mx = max(v for _, v in series) or 1
+    cols = "".join(f'<div class="mb{" cur" if hi_year and ym // 100 == hi_year else ""}" title="{mlabel(ym, True)}: {fmt(v)}"><i style="height:{v / mx * 100:.0f}%"></i><span>{MONTH_HE[ym % 100 - 1] if ym % 100 in (1, 4, 7, 10) else ""}</span></div>' for ym, v in series)
+    return f'<div class="mbars" role="img" aria-label="מסירות לפי חודש">{cols}</div>'
+
+def new_lead_box(n, y):
+    return f"""<section class="lead"><h2>רוצים הצעת מחיר ל{e(n)} חדשה?</h2><p>קנייה, מימון או ליסינג פרטי. משאירים פרטים ומקבלים הצעה. בלי התחייבות.</p>
+<form data-lead><input type="hidden" name="type" value="newcar"><input type="hidden" name="car" value="{e(n)} {y}">
+<label>מה מעניין אותך<select name="deal"><option>קנייה במזומן</option><option selected>קנייה במימון</option><option>ליסינג פרטי</option><option>עוד מתלבט/ת</option></select></label>
+<label>יש רכב לטרייד-אין?<select name="tradein"><option>לא</option><option>כן</option></select></label>
+<label>מתי<select name="when"><option>החודש</option><option selected>תוך 3 חודשים</option><option>רק בודק/ת</option></select></label>
+<label>שם<input name="name" autocomplete="name" required></label>
+<label>טלפון<input type="tel" name="phone" placeholder="050-0000000" autocomplete="tel" required></label><input name="company_fax" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button>לקבל הצעה</button></form>
+<small>השארת פרטים מהווה הסכמה להעברתם לסוכנות רכב, לחברת ליסינג או לגוף מימון, ולפנייה טלפונית מהם בנושא רכישת רכב.</small></section>"""
+
+def new_model_page(nm):
+    M = NEW["market"]; n = name(nm); y = nm["year"]; url = f"new/{nm['slug']}.html"
+    used = BY_SLUG_ALL.get(nm["slug"])
+    main = [t for t in nm["trims"] if t["main_importer"]]; other = [t for t in nm["trims"] if not t["main_importer"]]
+    p_from, p_to = nm["main_from"] or nm["price_from"], nm["main_to"] or nm["price_to"]
+    py = {int(k): v for k, v in nm["price_from_by_year"].items()}; oldest = min(py) if py else None
+    ch_price = pchg(p_from, py.get(oldest)) if oldest and oldest < y else None
+    ch_sales = pchg(nm["sales_ytd"], nm["sales_ytd_prev"])
+    seg_he = SEG_HE.get(nm["segment"], "")
+    last = mlabel(M["last_month"], True)
+    title = f"{n} חדשה {y}: מחיר, כל הגרסאות ומכירות בישראל"
+    desc = (f"מחירון {n} {y}: מ-{fmt(p_from)} עד {fmt(p_to)} ₪ אצל היבואן, {len(nm['trims'])} גרסאות. "
+            f"{fmt(nm['sales_12m'])} נמסרו ב-12 החודשים האחרונים. נתוני משרד התחבורה, מתעדכן.")
+    chips = (f'<span class="chip">מחיר מ-<b>{nshek(p_from)}</b></span><span class="chip"><b>{len(nm["trims"])}</b> גרסאות</span>'
+             f'<span class="chip"><b>{fmt(nm["sales_12m"])}</b> נמסרו ב-12 חודשים</span><span class="chip">מקום <b>{nm["rank"]}</b> במכירות</span>'
+             + "".join(f'<span class="chip">{TECH_HE[t]}</span>' for t in nm["techs"]))
+    bl = [f"הגרסה הזולה של היבואן ({e(nm['main_importer'] or '')}) עולה <b>{nshek(p_from)}</b>, והיקרה <b>{nshek(p_to)}</b>."]
+    if ch_price is not None and abs(ch_price) >= 2:
+        bl.append(f"מחיר הכניסה {'עלה' if ch_price > 0 else 'ירד'} ב-<b>{abs(ch_price):.0f}%</b> מאז מחירון {oldest} ({nshek(py[oldest])}).")
+    if ch_sales is not None and nm["sales_ytd_prev"] >= 100:
+        bl.append(f"השנה נמסרו {fmt(nm['sales_ytd'])} רכבים, <b>{signed(ch_sales)}</b> לעומת אותה תקופה אשתקד.")
+    bl.append(f"מקום <b>{nm['seg_rank']}</b> בין רכבי ה{seg_he} החדשים, ומקום {nm['rank']} מכל הדגמים ב-12 החודשים האחרונים.")
+    cheap_other = min(other, key=lambda t: t["price"]) if other else None
+    def trow(t):
+        nm_ = f"{t['name']} {t['trim'] or ''}".strip()
+        return (f"<tr><td>{e(nm_)}</td><td>{t['year']}</td><td><b>{nshek(t['price'])}</b></td><td>{TECH_HE.get(t['tech'], '–')}</td>"
+                f"<td>{fmt(t['hp'])}</td><td>{t['safety'] if t['safety'] is not None else '–'}/8</td><td>{t['pollution'] or '–'}</td></tr>")
+    thead = "<thead><tr><th>גרסה</th><th>שנתון</th><th>מחיר מחירון</th><th>הנעה</th><th>כ\"ס</th><th>אבזור בטיחותי</th><th>קבוצת זיהום</th></tr></thead>"
+    other_html = ""
+    if other:
+        gap = f" הזולה שבהן ב-{nshek(cheap_other['price'])}" + (f", {fmt(p_from - cheap_other['price'])} ₪ פחות מהגרסה הזולה של היבואן" if p_from and cheap_other["price"] < p_from else "") + "."
+        other_html = (f'<section class="card"><h2>{n} מיבואנים נוספים</h2><p>{len(other)} גרסאות מופיעות במחירון של יבואנים אחרים (יבוא מקביל וחברות ליסינג).{e(gap)} '
+                      f'לפני קנייה ביבוא מקביל כדאי לבדוק מי נותן אחריות ושירות, ואם הגרסה זהה למה שהיבואן מוכר.</p>'
+                      f'<div class="tablewrap"><table><thead><tr><th>גרסה</th><th>שנתון</th><th>מחיר מחירון</th><th>יבואן</th></tr></thead><tbody>'
+                      + "".join(f"<tr><td>{e((t['name'] + ' ' + (t['trim'] or '')).strip())}</td><td>{t['year']}</td><td>{nshek(t['price'])}</td><td>{e(t['importer'])}</td></tr>" for t in other)
+                      + "</tbody></table></div></section>")
+    # rivals: same segment, starting price within 30%
+    riv = [o for o in NEW["models"] if o["segment"] == nm["segment"] and o is not nm and (o["main_from"] or o["price_from"])
+           and abs((o["main_from"] or o["price_from"]) - p_from) <= 0.3 * p_from][:8]
+    riv_rows = "".join(f'<tr><td><a href="{o["slug"]}.html">{e(name(o))}</a></td><td>{nshek(o["main_from"] or o["price_from"])}</td><td>{fmt(o["sales_12m"])}</td><td>{signed(pchg(o["sales_ytd"], o["sales_ytd_prev"])) if o["sales_ytd_prev"] >= 100 else "חדש"}</td><td>{", ".join(TECH_HE[t] for t in o["techs"][:2])}</td></tr>' for o in [nm] + riv)
+    used_html = ""
+    if used:
+        ys = [q for q in used["years"] if q.get("price_new")][-4:]
+        rows_u = "".join(f'<tr><td><a href="../{used["slug"]}/{q["year"]}.html">{n} {q["year"]}</a></td><td>{nshek(q["price_new"][0])}</td><td>{fmt(q["cars"])}</td><td>{fmt(q["km_median"])}</td><td>{fpct(q["ex_lease_pct"])}</td></tr>' for q in reversed(ys))
+        used_html = (f'<section class="card"><h2>חדשה או יד 2?</h2><p>לפני שסוגרים על {n} חדשה, כדאי לראות מה קורה לשנתונים קודמים. '
+                     f'מחיר המחירון שלהם כשהיו חדשים, כמה מהם על הכביש היום ומה הקילומטראז\' בטסט:</p>'
+                     f'<div class="tablewrap"><table><thead><tr><th>שנתון</th><th>מחיר כשהייתה חדשה</th><th>על הכביש</th><th>ק"מ חציוני</th><th>הגיעו מליסינג/השכרה</th></tr></thead><tbody>{rows_u}</tbody></table></div>'
+                     f'<p><a href="../{used["slug"]}/index.html">{n} יד 2: איזו שנה הכי כדאי</a></p></section>')
+    body = f"""<nav class="crumbs"><a href="../index.html">תיק רכב</a> › <a href="index.html">רכב חדש</a> › {e(n)}</nav>
+<h1>{e(n)} חדשה {y}: מחיר, גרסאות ומכירות</h1>
+<p class="lede">כל הגרסאות של {e(n)} במחירון היבואנים, כמה נמסרו בכל חודש ואיך היא עומדת מול המתחרות. נתוני משרד התחבורה, מסירות עד {last}.</p>
+{figure(used, y=y) if used else ""}<div class="chips">{chips}</div>
+<p class="bottomline"><b>בשורה התחתונה:</b> {" ".join(bl)}</p>
+<section class="card"><h2>מחירון {e(n)} {y}</h2><p class="note">מחיר מחירון של היבואן הרשמי ({e(nm['main_importer'] or '')}), כולל מע"מ. המחיר בפועל בסוכנות יכול להיות נמוך יותר בהנחה או במבצע. אבזור בטיחותי: ציון משרד התחבורה מ-0 עד 8. קבוצת זיהום: 1 (נקי) עד 15.</p>
+<div class="tablewrap"><table>{thead}<tbody>{"".join(trow(t) for t in main) or "".join(trow(t) for t in nm["trims"])}</tbody></table></div></section>
+{new_lead_box(n, y)}
+<section class="card"><h2>כמה {e(n)} נמסרו בכל חודש</h2>{month_bars(nm["monthly"], M["last_month"] // 100)}
+<p>ב-12 החודשים האחרונים נמסרו {fmt(nm['sales_12m'])} רכבים{f" ({signed(pchg(nm['sales_12m'], nm['sales_prev_12m']))} לעומת 12 החודשים שלפני)" if nm['sales_prev_12m'] >= 100 else ""}. הנתון כולל מסירות לפרטיים, לליסינג ולהשכרה.</p></section>
+{other_html}
+<section class="card"><h2>{e(n)} מול המתחרות</h2><p>רכבי {seg_he} חדשים במחיר קרוב:</p><div class="tablewrap"><table><thead><tr><th>דגם</th><th>מחיר מ-</th><th>נמסרו ב-12 חודשים</th><th>השנה מול אשתקד</th><th>הנעה</th></tr></thead><tbody>{riv_rows}</tbody></table></div>
+<p><a href="index.html">מחירון כל הרכבים החדשים</a> · <a href="best-sellers.html">הרכבים הנמכרים ביותר</a></p></section>
+{used_html}"""
+    offers = {"@context": "https://schema.org", "@type": "Car", "name": f"{n} {y}", "url": f"{SITE}/{url}", "brand": {"@type": "Brand", "name": nm["brand"]},
+              "model": nm["model"], "vehicleModelDate": str(y), "itemCondition": "https://schema.org/NewCondition",
+              "offers": {"@type": "AggregateOffer", "priceCurrency": "ILS", "lowPrice": p_from, "highPrice": p_to, "offerCount": len(main) or len(nm["trims"])}}
+    return url, page(title, desc, url, body, 1, [offers])
+
+def new_index_page():
+    M = NEW["market"]; y = TODAY.year if M["last_month"] // 100 == TODAY.year else M["last_month"] // 100
+    tech = M["tech_12m"]; tt = sum(tech.values()) or 1
+    rows = "".join(f'<tr><td><a href="{o["slug"]}.html">{e(name(o))}</a></td><td>{SEG_HE.get(o["segment"], "")}</td><td><b>{nshek(o["main_from"] or o["price_from"])}</b></td><td>{nshek(o["main_to"] or o["price_to"])}</td><td>{len(o["trims"])}</td><td>{fmt(o["sales_12m"])}</td></tr>'
+                   for o in sorted(NEW["models"], key=lambda o: (o["brand"], o["model"])))
+    body = f"""<nav class="crumbs"><a href="../index.html">תיק רכב</a> › רכב חדש</nav>
+<h1>מחירון רכב חדש {y}: כל הדגמים</h1>
+<p class="lede">מחיר מחירון היבואן לכל דגם, מהגרסה הזולה עד היקרה, וכמה נמסרו ב-12 החודשים האחרונים. מחירוני היבואנים של משרד התחבורה, מתעדכן כמה פעמים בשבוע.</p>
+<div class="chips"><span class="chip"><b>{len(NEW["models"])}</b> דגמים</span><span class="chip"><b>{fmt(M["total_12m"])}</b> רכבים חדשים ב-12 חודשים</span>
+<span class="chip">חשמליים <b>{fpct(100 * tech.get("ev", 0) / tt)}</b></span><span class="chip">פלאג-אין <b>{fpct(100 * tech.get("phev", 0) / tt)}</b></span><span class="chip">היברידיים <b>{fpct(100 * tech.get("hybrid", 0) / tt)}</b></span></div>
+<section class="card"><h2>כל הדגמים לפי יצרן</h2><div class="tablewrap"><table><thead><tr><th>דגם</th><th>סוג</th><th>מחיר מ-</th><th>עד</th><th>גרסאות</th><th>נמסרו ב-12 חודשים</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="note">מחיר של היבואן הרשמי, כולל מע"מ. דגם נכלל אם נמסרו ממנו לפחות 300 רכבים בשנה האחרונה.</p></section>
+<p><a href="best-sellers.html">הרכבים הנמכרים ביותר בישראל {y}</a></p>"""
+    return "new/index.html", page(f"מחירון רכב חדש {y}: מחירי כל הדגמים בישראל", f"מחירון רכב חדש {y} לפי יבואן: {len(NEW['models'])} דגמים, מהגרסה הזולה עד היקרה, ונתוני מסירות. משרד התחבורה, מתעדכן.", "new/index.html", body, 1)
+
+def best_sellers_page():
+    M = NEW["market"]; y = M["last_month"] // 100; last = mlabel(M["last_month"], True)
+    top = sorted(NEW["models"], key=lambda o: -o["sales_ytd"])[:30]
+    rows = "".join(f'<tr><td>{i}</td><td><a href="{o["slug"]}.html">{e(name(o))}</a></td><td><b>{fmt(o["sales_ytd"])}</b></td><td>{signed(pchg(o["sales_ytd"], o["sales_ytd_prev"])) if o["sales_ytd_prev"] >= 100 else "חדש"}</td><td>{nshek(o["main_from"] or o["price_from"])}</td><td>{", ".join(TECH_HE[t] for t in o["techs"][:2])}</td></tr>' for i, o in enumerate(top, 1))
+    segs = ""
+    for sg in SEG_HE:
+        lst = sorted((o for o in NEW["models"] if o["segment"] == sg), key=lambda o: -o["sales_ytd"])[:5]
+        if len(lst) >= 3:
+            segs += f'<div><h3>{SEG_HE[sg]}</h3><ol>' + "".join(f'<li><a href="{o["slug"]}.html">{e(name(o))}</a> · {fmt(o["sales_ytd"])}</li>' for o in lst) + "</ol></div>"
+    tm = M["tech_monthly"][-12:]
+    trows = "".join(f'<tr><td>{mlabel(ym, True)}</td>' + "".join(f'<td>{fpct(100 * d.get(k, 0) / (sum(d.values()) or 1))}</td>' for k in ("ev", "phev", "hybrid", "petrol")) + "</tr>" for ym, d in reversed(tm))
+    body = f"""<nav class="crumbs"><a href="../index.html">תיק רכב</a> › <a href="index.html">רכב חדש</a> › הנמכרים ביותר</nav>
+<h1>הרכבים הנמכרים ביותר בישראל {y}</h1>
+<p class="lede">כמה רכבים חדשים מכל דגם עלו לכביש מתחילת השנה, לפי נתוני המסירות של משרד התחבורה. מעודכן עד {last}.</p>
+<div class="chips"><span class="chip"><b>{fmt(M["total_ytd"])}</b> רכבים פרטיים חדשים מתחילת {y}</span><span class="chip"><b>{signed(pchg(M["total_ytd"], M["total_ytd_prev"]))}</b> לעומת אשתקד</span></div>
+<section class="card"><h2>מסירות רכב חדש לפי חודש</h2>{month_bars(M["monthly"], y)}</section>
+<section class="card"><h2>30 הדגמים המובילים מתחילת השנה</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>דגם</th><th>נמסרו השנה</th><th>מול אשתקד</th><th>מחיר מ-</th><th>הנעה</th></tr></thead><tbody>{rows}</tbody></table></div></section>
+<section class="card"><h2>המובילים בכל סוג רכב</h2><div class="segtops">{segs}</div></section>
+<section class="card"><h2>חשמלי, פלאג-אין או היברידי: איך השוק זז</h2><div class="tablewrap"><table><thead><tr><th>חודש</th><th>חשמלי</th><th>פלאג-אין</th><th>היברידי</th><th>בנזין</th></tr></thead><tbody>{trows}</tbody></table></div></section>
+<p><a href="index.html">מחירון רכב חדש {y}</a></p>"""
+    return "new/best-sellers.html", page(f"הרכבים הנמכרים ביותר בישראל {y}: דירוג לפי דגם", f"דירוג מכירות רכב חדש בישראל {y} לפי דגם, מגמה מול אשתקד, והמובילים בכל סוג רכב. נתוני מסירות של משרד התחבורה עד {last}.", "new/best-sellers.html", body, 1)
+
+if NEW:
+    out += [new_model_page(nm) for nm in NEW["models"]] + [new_index_page(), best_sellers_page()]
 LASTMOD = {}
 def _norm(doc, iso, he):                       # blank out only the "updated" date, never datePublished
     for pat in ('"dateModified": "%s"', 'article:modified_time" content="%s"', '<time datetime="%s">'):
