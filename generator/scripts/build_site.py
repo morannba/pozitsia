@@ -269,13 +269,13 @@ WEB3FORMS_KEY = "4787cd2e-e46f-48c2-aabe-cf38d67b1ad3"  # public by design (Web3
 LEAD_JS = """<script>
 const W3F=%s;
 document.querySelectorAll('form[data-lead]').forEach(f=>f.addEventListener('submit',async ev=>{ev.preventDefault();
- const data=Object.fromEntries(new FormData(f));data.page=location.pathname;const btn=f.querySelector('button');
+ const data=Object.fromEntries(new FormData(f));data.page=location.pathname+location.search;const btn=f.querySelector('button');
  if(!W3F){f.outerHTML='<div class="done">תצוגה מקדימה: הטופס עוד לא מחובר, שום דבר לא נשלח.</div>';return}
- const done=()=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',lead_type:data.type||'',car:data.car||'',page_path:location.pathname});
+ const done=()=>{if(window.fbq)fbq('track','Lead',{content_name:data.type||''});window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',lead_type:data.type||'',car:data.car||'',page_path:location.pathname});
   f.outerHTML='<div class="done">תודה! הפרטים התקבלו ונחזור אליך בהקדם.</div>'};
  if(data.company_fax){done();return}
  btn.disabled=true;let ok=false,msg='משהו השתבש. אפשר לנסות שוב.';
- const body=Object.assign({},data,{access_key:W3F,subject:'תיק רכב ליד: '+({insurance:'ביטוח',finance:'מימון',newcar:'רכב חדש'}[data.type]||data.type||'')+(data.car?' - '+data.car:''),from_name:'tikrehev.co.il',botcheck:''});delete body.company_fax;
+ const body=Object.assign({},data,{access_key:W3F,subject:'תיק רכב ליד: '+({insurance:'ביטוח',finance:'מימון',newcar:'רכב חדש',buyer:'קונה רכב'}[data.type]||data.type||'')+(data.car?' - '+data.car:''),from_name:'tikrehev.co.il',botcheck:''});delete body.company_fax;
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});const j=await r.json();ok=!!j.success;if(!ok&&j.message)msg=j.message}catch(e){}
  if(!ok){btn.disabled=false;let er=f.querySelector('.err');if(!er){er=document.createElement('p');er.className='err';f.appendChild(er)}er.textContent=msg;return}
  done()}));
@@ -310,11 +310,11 @@ def published(canonical):
     if canonical.endswith("/recalls.html"): return "2026-11-30"
     return "2026-11-14"
 
-def page(title, desc, canonical, body, depth, jsonld=None):
+def page(title, desc, canonical, body, depth, jsonld=None, head_extra="", upd=True):
     title, desc, body = (re.sub(r"(?<![\u0590-\u05FF])([בלוכמהש])(?=BYD)", r"\1-", t) for t in (title, desc, body))
     root = "../" * depth
     pub = published(canonical)
-    if depth:  # visible date under the h1, like news/info sites; Google reads it together with the schema below
+    if depth and upd:  # visible date under the h1, like news/info sites; Google reads it together with the schema below
         body = body.replace("</h1>", f'</h1><p class="upd">עודכן: <time datetime="{TODAY.isoformat()}">{TODAY_HE}</time> · נתוני משרד התחבורה</p>', 1)
     kind = "Article" if canonical.startswith(("guides/", "info/", "articles/")) and not canonical.endswith("articles/index.html") else "WebPage"
     wp = {"@context": "https://schema.org", "@type": kind, "@id": f"{SITE}/{canonical}#page", "url": f"{SITE}/{canonical}",
@@ -330,7 +330,7 @@ def page(title, desc, canonical, body, depth, jsonld=None):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:locale" content="he_IL"><meta property="article:modified_time" content="{TODAY.isoformat()}">{(lambda mm: f'<meta property="og:image" content="{SITE}/img/{mm.group(1)}">' if mm else "")(re.search(r'<img src="(?:\.\./)*img/([^"]+)"', body))}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Assistant:wght@400;600;700&display=swap">
-{GTM_HEAD}{GA_TAG}<link rel="icon" href="{root}favicon.ico" sizes="48x48"><link rel="icon" href="{root}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{root}apple-touch-icon.png"><meta name="theme-color" content="#f5c518"><link rel="stylesheet" href="{root}style.css">{ld}</head><body>{GTM_BODY}
+{GTM_HEAD}{GA_TAG}<link rel="icon" href="{root}favicon.ico" sizes="48x48"><link rel="icon" href="{root}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{root}apple-touch-icon.png"><meta name="theme-color" content="#f5c518"><link rel="stylesheet" href="{root}style.css">{ld}{head_extra}</head><body>{GTM_BODY}
 <header class="top"><div class="wrap"><a class="logo" href="{root}index.html">תיק<span>רכב</span></a>{search_box(root) if depth else ""}</div></header>
 <main class="wrap">{add_icons(body)}</main>
 <footer><div class="wrap">מקור הנתונים: משרד התחבורה, data.gov.il (מאגר הרישוי, היסטוריית רכב, בעלויות, ריקולים, מחירוני יבואנים). עודכן {TODAY_HE}. האתר לא מציג פרטים מזהים של בעלי רכב. המידע הוא סיכום סטטיסטי ואינו תחליף לבדיקת רכב במכון.<nav class="foot"><a href="{root}info/about.html">אודות</a><a href="{root}info/methodology.html">איך מחשבים</a><a href="{root}guides/buying-checklist.html">מה לבדוק לפני קנייה</a><a href="{root}guides/ex-lease.html">רכב מליסינג</a><a href="{root}guides/recalls.html">ריקולים</a><a href="{root}info/privacy.html">פרטיות</a></nav></div></footer>
@@ -1007,8 +1007,8 @@ def about_pages():
     privacy = info_page("info/privacy.html", "מדיניות פרטיות", f"מדיניות הפרטיות של {a.site_name}: אילו פרטים נאספים, למה, ועם מי הם משותפים.", "מדיניות פרטיות",
         f"העמוד מסביר אילו פרטים {a.site_name} אוסף, למה, ועם מי הם משותפים.", [
         ("נתוני הרכבים", "<p>הנתונים באתר הם סיכומים סטטיסטיים של מאגרים ציבוריים. האתר לא מציג מספרי רישוי ולא פרטים מזהים של בעלי רכב.</p>"),
-        ("פרטים שמשאירים בטפסים", "<p>בטופס ביטוח או מימון נאספים מספר טלפון, הרכב שבעמוד ופרטים שבחרת בטופס (למשל גיל הנהג הצעיר, סוג הביטוח או סכום המימון). הפרטים משמשים רק כדי שסוכן ביטוח או גורם מימון יחזרו אליך עם הצעה, ועשויים להיות מועברים אליהם לשם כך בלבד. השארת פרטים היא הסכמה לפנייה כזו.</p><p>מי שמשאיר פרטים בטופס של תיק רכב במודעה (למשל בפייסבוק או באינסטגרם) כדי לקבל הצעות לקניית רכב, מוסר שם, טלפון, אזור מגורים ופרטי הרכב שהוא מחפש (דגם, תקציב, מועד קנייה, רכב לטרייד-אין). הפרטים מועברים לסוכנות רכב או לסוחר רכב אחד או יותר, כדי שיחזרו עם הצעות מתאימות, ולשם כך בלבד. ההעברה נעשית רק אחרי אישור מפורש בטופס.</p>"),
-        ("עוגיות ומדידה", "<p>האתר משתמש ב-Google Tag Manager וב-Google Analytics כדי להבין כמה אנשים מבקרים ובאילו עמודים. הכלים האלה משתמשים בעוגיות ואוספים מידע טכני (סוג מכשיר, עמודים שנצפו). אפשר לחסום עוגיות בהגדרות הדפדפן.</p>"),
+        ("פרטים שמשאירים בטפסים", "<p>בטופס ביטוח או מימון נאספים מספר טלפון, הרכב שבעמוד ופרטים שבחרת בטופס (למשל גיל הנהג הצעיר, סוג הביטוח או סכום המימון). הפרטים משמשים רק כדי שסוכן ביטוח או גורם מימון יחזרו אליך עם הצעה, ועשויים להיות מועברים אליהם לשם כך בלבד. השארת פרטים היא הסכמה לפנייה כזו.</p><p>מי שמשאיר פרטים בטופס קניית רכב באתר (למשל אחרי שהגיע ממודעה בפייסבוק או באינסטגרם) כדי לקבל הצעות לקניית רכב, מוסר שם, טלפון, אזור מגורים ופרטי הרכב שהוא מחפש (דגם, תקציב, מועד קנייה, רכב לטרייד-אין). הפרטים מועברים לסוכנות רכב או לסוחר רכב אחד או יותר, כדי שיחזרו עם הצעות מתאימות, ולשם כך בלבד. ההעברה נעשית רק אחרי אישור מפורש בטופס.</p>"),
+        ("עוגיות ומדידה", "<p>האתר משתמש ב-Google Tag Manager וב-Google Analytics כדי להבין כמה אנשים מבקרים ובאילו עמודים. בעמוד קניית הרכב פועל גם הפיקסל של Meta, כדי למדוד אילו מודעות מביאות פניות. הכלים האלה משתמשים בעוגיות ואוספים מידע טכני (סוג מכשיר, עמודים שנצפו). אפשר לחסום עוגיות בהגדרות הדפדפן.</p>"),
         ("מחיקת פרטים", ("<p>אפשר לבקש לעיין בפרטים שמסרת או למחוק אותם" + (f' בפנייה ל-<a href="mailto:{a.contact_email}">{a.contact_email}</a>.' if a.contact_email else '.') + "</p>")),
         ("עדכון", f"<p>עודכן לאחרונה ב-{TODAY_HE}.</p>"),
     ], "מדיניות פרטיות")
@@ -1226,7 +1226,32 @@ def compare_index():
 
 EXTRA = [recall_page(m) for m in MODELS if has_recall_page(m)] + [compare_page(ks, p) for ks, p in PAIRS.items()] + [compare_index()]
 
-INFO = about_pages() + guide_pages()
+META_PIXEL = "824516214280119"   # moran's Meta pixel; only on the ad landing page
+def buyer_landing():
+    """Landing page for the Meta car-buyer lead campaign (noindex: not in indexable.txt, not linked from the site).
+    Leads are collected on our own site, not in a Meta instant form, because Meta's Lead Ad Terms forbid selling leads."""
+    px = ("<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};"
+          "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];"
+          f"s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{META_PIXEL}');fbq('track','PageView');</script>")
+    opt = lambda xs: "".join(f"<option>{x}</option>" for x in xs)
+    body = f"""<div class="hero"><h1>קונים רכב בחודשים הקרובים?</h1><p class="lede">ספרו לנו איזה רכב אתם מחפשים ובאיזה תקציב, וסוכנות רכב באזור המרכז תחזור אליכם עם הצעות מתאימות. בלי התחייבות.</p></div>
+<section class="lead" id="form"><h2>לקבל הצעות לרכב</h2><p>לוקח פחות מדקה. סוכנות רכב אחת או יותר יחזרו אליכם בטלפון.</p>
+<form data-lead><input type="hidden" name="type" value="buyer">
+<label>איזה רכב מחפשים?<input name="car" placeholder="למשל קיה ספורטז' 2020 ומעלה" required></label>
+<label>תקציב<select name="budget" required><option value="">בחירה</option>{opt(["עד 50 אלף ₪", "50 עד 90 אלף ₪", "90 עד 140 אלף ₪", "מעל 140 אלף ₪"])}</select></label>
+<label>מתי קונים?<select name="timing" required><option value="">בחירה</option>{opt(["תוך חודש", "תוך 1 עד 3 חודשים", "רק בודקים"])}</select></label>
+<label>יש רכב לטרייד-אין?<select name="tradein"><option>לא</option><option>כן</option></select></label>
+<label>עיר מגורים<input name="city" autocomplete="address-level2" required></label>
+<label>שם<input name="name" autocomplete="name" required></label>
+<label>טלפון<input type="tel" name="phone" placeholder="050-0000000" autocomplete="tel" pattern="[0-9 +-]{{9,}}" required></label>
+<label class="consent" style="grid-column:1/-1;display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="consent" value="yes" required style="width:auto;margin-top:4px">אני מאשר/ת שהפרטים יועברו לסוכנות רכב או לסוחר רכב אחד או יותר, שיחזרו אליי עם הצעות לקניית רכב.</label>
+<input name="company_fax" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button>לקבל הצעות</button></form>
+<small>הפרטים משמשים רק לפנייה בנושא קניית רכב. <a href="../info/privacy.html">מדיניות הפרטיות</a>.</small></section>
+<section class="card"><h2>מה זה תיק רכב</h2><p>אתר נתונים על רכבים משומשים לפי דגם ושנה, ממאגרי משרד התחבורה: כמה ירדו מהכביש, קילומטראז' בטסט, ידיים וריקולים. <a href="../index.html">לבדוק דגם לפני שקונים</a>.</p></section>"""
+    return "buy/index.html", page("קונים רכב? מקבלים הצעות מסוכנויות רכב | " + a.site_name,
+        "משאירים דגם, תקציב ומתי קונים, וסוכנות רכב באזור המרכז חוזרת עם הצעות.", "buy/index.html", body, 1, head_extra=px, upd=False)
+
+INFO = about_pages() + guide_pages() + [buyer_landing()]
 
 
 # ---------- long-tail articles (prose drafted locally, fact-checked; tables computed here) ----------
