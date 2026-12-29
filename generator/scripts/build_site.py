@@ -1234,7 +1234,7 @@ def buyer_landing():
           "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];"
           f"s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{META_PIXEL}');fbq('track','PageView');</script>")
     opt = lambda xs: "".join(f"<option>{x}</option>" for x in xs)
-    body = f"""<div class="hero"><h1>קונים רכב בחודשים הקרובים?</h1><p class="lede">ספרו לנו איזה רכב אתם מחפשים ובאיזה תקציב, וסוכנות רכב באזור המרכז תחזור אליכם עם הצעות מתאימות. בלי התחייבות.</p></div>
+    body = f"""<div class="hero"><h1>קונים רכב בחודשים הקרובים?</h1><p class="lede">ספרו לנו איזה רכב אתם מחפשים ובאיזה תקציב, וסוכנות רכב תחזור אליכם עם הצעות מתאימות. בלי התחייבות.</p></div>
 <section class="lead" id="form"><h2>לקבל הצעות לרכב</h2><p>לוקח פחות מדקה. סוכנות רכב אחת או יותר יחזרו אליכם בטלפון.</p>
 <form data-lead><input type="hidden" name="type" value="buyer">
 <label>איזה רכב מחפשים?<input name="car" placeholder="למשל קיה ספורטז' 2020 ומעלה" required></label>
@@ -1249,7 +1249,7 @@ def buyer_landing():
 <small>הפרטים משמשים רק לפנייה בנושא קניית רכב. <a href="../info/privacy.html">מדיניות הפרטיות</a>.</small></section>
 <section class="card"><h2>מה זה תיק רכב</h2><p>אתר נתונים על רכבים משומשים לפי דגם ושנה, ממאגרי משרד התחבורה: כמה ירדו מהכביש, קילומטראז' בטסט, ידיים וריקולים. <a href="../index.html">לבדוק דגם לפני שקונים</a>.</p></section>"""
     return "buy/index.html", page("קונים רכב? מקבלים הצעות מסוכנויות רכב | " + a.site_name,
-        "משאירים דגם, תקציב ומתי קונים, וסוכנות רכב באזור המרכז חוזרת עם הצעות.", "buy/index.html", body, 1, head_extra=px, upd=False)
+        "משאירים דגם, תקציב ומתי קונים, וסוכנות רכב חוזרת עם הצעות.", "buy/index.html", body, 1, head_extra=px, upd=False)
 
 INFO = about_pages() + guide_pages() + [buyer_landing()]
 
